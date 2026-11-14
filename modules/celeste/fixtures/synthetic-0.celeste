@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SaveData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Version>1.4.0.0</Version>
+  <Name>Madeline</Name>
+  <Time>18000000000</Time>
+  <CheatMode>false</CheatMode>
+  <AssistMode>false</AssistMode>
+  <VariantMode>false</VariantMode>
+  <Assists>
+    <GameSpeed>10</GameSpeed>
+    <Invincible>false</Invincible>
+  </Assists>
+  <UnlockedAreas>3</UnlockedAreas>
+  <TotalDeaths>812</TotalDeaths>
+  <TotalStrawberries>41</TotalStrawberries>
+  <TotalJumps>5120</TotalJumps>
+  <TotalWallJumps>930</TotalWallJumps>
+  <TotalDashes>2048</TotalDashes>
+  <Areas>
+    <AreaStats ID="0"><TotalDeaths>3</TotalDeaths></AreaStats>
+  </Areas>
+</SaveData>

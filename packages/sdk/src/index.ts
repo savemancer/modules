@@ -6,3 +6,6 @@ export * from './gvas';
 export * from './aes';
 export * from './base64';
 export * from './json-text';
+export * from './zlib';
+export * from './nbt';
+export * from './xml-text';

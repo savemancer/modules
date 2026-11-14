@@ -10,10 +10,22 @@
 | 2 | Clair Obscur: Expedition 33 | Unreal Engine 5 GVAS, без сжатия | средняя | ✔ сейвы есть | **experimental** |
 | 3 | Stardew Valley | XML | низкая | по сейвам сообщества | **experimental** (синтетический сейв) |
 | 4 | Hollow Knight | JSON, AES с публичным ключом | низкая | по сейвам сообщества | **experimental** (синтетический сейв) |
-| 5 | Undertale / DELTARUNE | текст построчно | низкая | DELTARUNE установлена | — |
+| 5 | Undertale / DELTARUNE | текст построчно | низкая | DELTARUNE установлена | Undertale **experimental**; DELTARUNE — нет сейвов |
 | 6 | Slay the Spire | JSON, base64 + XOR | низкая | по сейвам сообщества | **experimental** (синтетический сейв) |
 | 7 | Terraria (персонаж `.plr`) | бинарный, AES с публичным ключом | средняя | по сейвам сообщества | — |
 | 8 | Subnautica | JSON + protobuf | высокая | ✔ сейвы есть | — |
+
+Вторая волна (experimental, синтетические сейвы):
+
+| Игра | Формат |
+|---|---|
+| Minecraft: Java Edition | NBT + gzip (`level.dat`, `playerdata/*.dat`) |
+| Игры на RPG Maker MZ | JSON + zlib (pako), один модуль на все игры движка |
+| Celeste | XML |
+| Risk of Rain 2 | XML профиля (лунные монеты) |
+
+Отложены: RPG Maker MV (LZString — нет независимого эталона для проверки), Euro Truck Simulator 2
+(сейвы зашифрованы `ScsC`), Terraria, DELTARUNE.
 
 Дёшево после первых модулей:
 
@@ -22,7 +34,7 @@
   (Palworld, Persona 3 Reload, Hogwarts Legacy — у части есть сжатие или шифрование поверх GVAS).
 - **RPG Maker MV/MZ** — один модуль на тысячи инди-игр: JSON (LZString / zlib), деньги, уровни, предметы по id.
 
-SDK уже умеет: GVAS (Unreal), AES-ECB/CBC, base64, точечную правку JSON (`JsonText`).
+SDK уже умеет: GVAS (Unreal), AES-ECB/CBC, base64, zlib/gzip, NBT, точечную правку JSON (`JsonText`) и XML (`xmlLeafChildren`).
 
 **Нужны настоящие сейвы** Hollow Knight, Slay the Spire, Stardew Valley, Terraria, DELTARUNE — модули для первых трёх
 собраны по открытым описаниям форматов и проверены только на синтетике.

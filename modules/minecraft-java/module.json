@@ -1,0 +1,23 @@
+{
+  "id": "minecraft-java",
+  "game": "Minecraft: Java Edition",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "authors": ["savemancer"],
+  "status": "experimental",
+  "platforms": ["pc"],
+  "files": [
+    { "pattern": "level.dat", "description": "файл мира: настройки мира и игрок одиночной игры" },
+    { "pattern": "*.dat", "description": "или playerdata/<UUID>.dat — игрок на сервере / в LAN" }
+  ],
+  "saveLocations": {
+    "pc": [
+      "%APPDATA%\\.minecraft\\saves\\<Мир>\\level.dat",
+      "~/.minecraft/saves/<Мир>/level.dat  (Linux)",
+      "~/Library/Application Support/minecraft/saves/<Мир>/level.dat  (macOS)"
+    ]
+  },
+  "references": ["https://minecraft.wiki/w/NBT_format", "https://minecraft.wiki/w/Java_Edition_level_format"],
+  "description": "Редактор мира Minecraft Java: режим игры, читы, хардкор, сложность, время, погода, уровень опыта и здоровье игрока.",
+  "features": ["Режим игры, сложность, хардкор и разрешение читов (команд)", "Время суток и погода", "Уровень опыта, здоровье и сытость игрока", "Название мира"]
+}

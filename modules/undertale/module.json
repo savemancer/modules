@@ -1,0 +1,16 @@
+{
+  "id": "undertale",
+  "game": "Undertale",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "authors": ["savemancer"],
+  "status": "experimental",
+  "platforms": ["pc"],
+  "files": [{ "pattern": "file0", "description": "основное сохранение (без расширения); file8/file9 — служебные, их не трогайте" }],
+  "saveLocations": {
+    "pc": ["%LOCALAPPDATA%\\UNDERTALE\\file0", "~/.config/UNDERTALE/file0  (Linux, нативная версия)"]
+  },
+  "references": ["https://github.com/Cofeiini/UndertaleSaveEditor", "https://github.com/crumblingstatue/FloweysTimeMachine"],
+  "description": "Редактор сохранений Undertale: имя, LV, опыт, золото и счётчик убийств.",
+  "features": ["Имя персонажа", "LV — макс. HP пересчитывается по формуле игры", "Опыт (EXP) и золото", "Счётчик убийств"]
+}

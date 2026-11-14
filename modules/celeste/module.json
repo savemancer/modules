@@ -1,0 +1,15 @@
+{
+  "id": "celeste",
+  "game": "Celeste",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "authors": ["savemancer"],
+  "status": "experimental",
+  "platforms": ["pc"],
+  "files": [{ "pattern": "*.celeste", "description": "0.celeste, 1.celeste, 2.celeste — слоты (не settings.celeste)" }],
+  "saveLocations": {
+    "pc": ["<папка игры Steam>\\Saves\\0.celeste", "~/.local/share/Celeste/Saves/0.celeste  (Linux)"]
+  },
+  "description": "Редактор сохранений Celeste: открытые главы, режимы помощи, вариантов и читов, счётчики смертей и прыжков.",
+  "features": ["Открытые главы", "Режим читов (все главы), Assist Mode, Variant Mode", "Счётчики смертей, прыжков, рывков"]
+}

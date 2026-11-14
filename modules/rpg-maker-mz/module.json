@@ -1,0 +1,16 @@
+{
+  "id": "rpg-maker-mz",
+  "game": "Игры на RPG Maker MZ",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "authors": ["savemancer"],
+  "status": "experimental",
+  "platforms": ["pc"],
+  "files": [{ "pattern": "*.rmmzsave", "description": "file1.rmmzsave, file2.rmmzsave … (не global.rmmzsave и не config.rmmzsave)" }],
+  "saveLocations": {
+    "pc": ["<папка игры>\\save\\file1.rmmzsave", "<папка игры>/save/  (Linux, Steam Deck — внутри папки игры)"]
+  },
+  "references": ["https://github.com/tonbijp/RPGMakerMZ/blob/master/Reference/StorageManager.md"],
+  "description": "Универсальный редактор сохранений для игр на RPG Maker MZ: золото, предметы, уровень, HP/MP и бонусы характеристик героев.",
+  "features": ["Золото и шаги", "Количество предметов, оружия и брони; добавление по ID", "Имя, уровень, опыт, HP, MP, TP героев", "Бонусы характеристик: макс. HP/MP, атака, защита, магия, магическая защита, ловкость, удача"]
+}
