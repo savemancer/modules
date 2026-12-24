@@ -3,21 +3,69 @@
   "game": "Minecraft: Java Edition",
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["savemancer"],
+  "authors": [
+    "savemancer"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
+  "platforms": [
+    "pc"
+  ],
   "files": [
-    { "pattern": "level.dat", "description": "файл мира: настройки мира и игрок одиночной игры" },
-    { "pattern": "*.dat", "description": "или playerdata/<UUID>.dat — игрок на сервере / в LAN" }
+    {
+      "pattern": "level.dat",
+      "description": {
+        "en": "world file: world settings and the singleplayer player",
+        "ru": "файл мира: настройки мира и игрок одиночной игры"
+      }
+    },
+    {
+      "pattern": "*.dat",
+      "description": {
+        "en": "or playerdata/<UUID>.dat — a player on a server / LAN",
+        "ru": "или playerdata/<UUID>.dat — игрок на сервере / в LAN"
+      }
+    }
   ],
   "saveLocations": {
     "pc": [
-      "%APPDATA%\\.minecraft\\saves\\<Мир>\\level.dat",
-      "~/.minecraft/saves/<Мир>/level.dat  (Linux)",
-      "~/Library/Application Support/minecraft/saves/<Мир>/level.dat  (macOS)"
+      {
+        "en": "%APPDATA%\\.minecraft\\saves\\<World>\\level.dat",
+        "ru": "%APPDATA%\\.minecraft\\saves\\<Мир>\\level.dat"
+      },
+      {
+        "en": "~/.minecraft/saves/<World>/level.dat  (Linux)",
+        "ru": "~/.minecraft/saves/<Мир>/level.dat  (Linux)"
+      },
+      {
+        "en": "~/Library/Application Support/minecraft/saves/<World>/level.dat  (macOS)",
+        "ru": "~/Library/Application Support/minecraft/saves/<Мир>/level.dat  (macOS)"
+      }
     ]
   },
-  "references": ["https://minecraft.wiki/w/NBT_format", "https://minecraft.wiki/w/Java_Edition_level_format"],
-  "description": "Редактор мира Minecraft Java: режим игры, читы, хардкор, сложность, время, погода, уровень опыта и здоровье игрока.",
-  "features": ["Режим игры, сложность, хардкор и разрешение читов (команд)", "Время суток и погода", "Уровень опыта, здоровье и сытость игрока", "Название мира"]
+  "references": [
+    "https://minecraft.wiki/w/NBT_format",
+    "https://minecraft.wiki/w/Java_Edition_level_format"
+  ],
+  "description": {
+    "en": "Minecraft Java world editor: game mode, cheats, hardcore, difficulty, time, weather, player XP level and health.",
+    "ru": "Редактор мира Minecraft Java: режим игры, читы, хардкор, сложность, время, погода, уровень опыта и здоровье игрока."
+  },
+  "features": [
+    {
+      "en": "Game mode, difficulty, hardcore and cheats (commands)",
+      "ru": "Режим игры, сложность, хардкор и разрешение читов (команд)"
+    },
+    {
+      "en": "Time of day and weather",
+      "ru": "Время суток и погода"
+    },
+    {
+      "en": "Player XP level, health and hunger",
+      "ru": "Уровень опыта, здоровье и сытость игрока"
+    },
+    {
+      "en": "World name",
+      "ru": "Название мира"
+    }
+  ]
 }

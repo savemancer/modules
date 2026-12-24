@@ -1,14 +1,14 @@
-import { defineModule, isZlib, SaveFormatError, zlibCompress, zlibDecompress, type Field, type SaveFile } from '@savemancer/sdk';
+import { defineModule, isZlib, SaveFormatError, zlibCompress, zlibDecompress, type Field, type SaveFile, resolveText, t } from '@savemancer/sdk';
 
 // MZ: JsonEx.stringify → pako.deflate(json, { to: "string", level: 1 }) → файл в UTF-8 (каждый байт zlib — символ U+0000…U+00FF).
 // Поддерживаем и варианты плагинов: сырые байты zlib и несжатый JSON. Записываем в том же виде.
 type Encoding = 'utf8-zlib' | 'zlib' | 'json';
 
-const PARAMS = ['Макс. HP', 'Макс. MP', 'Атака', 'Защита', 'Магия', 'Маг. защита', 'Ловкость', 'Удача'];
+const PARAMS = [t('Max HP', 'Макс. HP'), t('Max MP', 'Макс. MP'), t('Attack', 'Атака'), t('Defense', 'Защита'), t('M.Attack', 'Магия'), t('M.Defense', 'Маг. защита'), t('Agility', 'Ловкость'), t('Luck', 'Удача')];
 const KINDS = [
-  { key: '_items', label: 'Предмет' },
-  { key: '_weapons', label: 'Оружие' },
-  { key: '_armors', label: 'Броня' },
+  { key: '_items', label: t('Item', 'Предмет') },
+  { key: '_weapons', label: t('Weapon', 'Оружие') },
+  { key: '_armors', label: t('Armor', 'Броня') },
 ] as const;
 
 type Json = Record<string, unknown>;
@@ -27,14 +27,14 @@ export interface MzActor {
 export interface MzSave {
   gold: number;
   steps: number;
-  inventory: { kind: string; label: string; id: string; count: number }[];
+  inventory: { kind: string; labelEn: string; labelRu: string; id: string; count: number }[];
   add: { kind: string; id: number; count: number };
   actors: MzActor[];
 }
 
 function single(files: SaveFile[]): SaveFile {
   const file = files[0];
-  if (files.length !== 1 || !file) throw new SaveFormatError('ожидается один файл *.rmmzsave');
+  if (files.length !== 1 || !file) throw new SaveFormatError(t('expected a single *.rmmzsave file', 'ожидается один файл *.rmmzsave'));
   return file;
 }
 
@@ -59,15 +59,15 @@ function decode(data: Uint8Array): { json: Json; encoding: Encoding; text: strin
       jsonText = new TextDecoder().decode(zlibDecompress(data));
     } else throw new Error('unknown encoding');
   } catch {
-    throw new SaveFormatError('не похоже на сохранение RPG Maker MZ (может, это MV — .rpgsave — или зашифрованный плагином файл)');
+    throw new SaveFormatError(t('this does not look like an RPG Maker MZ save (maybe it is MV — .rpgsave — or encrypted by a plugin)', 'не похоже на сохранение RPG Maker MZ (может, это MV — .rpgsave — или зашифрованный плагином файл)'));
   }
   let json: Json;
   try {
     json = JSON.parse(jsonText) as Json;
   } catch {
-    throw new SaveFormatError('повреждённый JSON внутри сохранения');
+    throw new SaveFormatError(t('damaged JSON inside the save', 'повреждённый JSON внутри сохранения'));
   }
-  if (!isObject(json.party) || !isObject(json.actors)) throw new SaveFormatError('нет данных отряда — это global/config, а не сохранение игры?');
+  if (!isObject(json.party) || !isObject(json.actors)) throw new SaveFormatError(t('no party data — is this global/config rather than a game save?', 'нет данных отряда — это global/config, а не сохранение игры?'));
   return { json, encoding, text: jsonText };
 }
 
@@ -97,13 +97,13 @@ function parse(files: SaveFile[]): MzSave {
   for (const k of KINDS) {
     const map = party[k.key];
     if (!isObject(map)) continue;
-    for (const [id, count] of Object.entries(map)) if (typeof count === 'number') inventory.push({ kind: k.key, label: k.label, id, count });
+    for (const [id, count] of Object.entries(map)) if (typeof count === 'number') inventory.push({ kind: k.key, labelEn: resolveText(k.label, 'en'), labelRu: resolveText(k.label, 'ru'), id, count });
   }
   const actors = actorsOf(json).flatMap((a, index): MzActor[] => {
     if (!a) return [];
     const exp = isObject(a._exp) ? num(a._exp[String(a._classId)]) : 0;
     const params = unwrap(a._paramPlus).map(num);
-    return [{ index, name: String(a._name ?? `Герой ${index}`), level: num(a._level), exp, hp: num(a._hp), mp: num(a._mp), tp: num(a._tp), params }];
+    return [{ index, name: String(a._name ?? `Hero ${index}`), level: num(a._level), exp, hp: num(a._hp), mp: num(a._mp), tp: num(a._tp), params }];
   });
   return { gold: num(party._gold), steps: num(party._steps), inventory, add: { kind: '_items', id: 0, count: 1 }, actors };
 }
@@ -150,18 +150,18 @@ function serialize(save: MzSave, original: SaveFile[]): SaveFile[] {
 function actorFields(i: number, paramsCount: number): Field[] {
   const p = (k: string) => `actors.${i}.${k}`;
   return [
-    { kind: 'text', path: p('name'), label: 'Имя', maxLength: 64 },
+    { kind: 'text', path: p('name'), label: t('Name', 'Имя'), maxLength: 64 },
     {
-      kind: 'number', path: p('level'), label: 'Уровень', min: 1, max: 99,
-      hint: 'Опыт должен соответствовать уровню: если его мало, при следующем получении опыта игра понизит уровень. Надёжнее поднимать опыт.',
+      kind: 'number', path: p('level'), label: t('Level', 'Уровень'), min: 1, max: 99,
+      hint: t('Experience must match the level: if it is too low, the game will lower the level on the next EXP gain. Raising experience is safer.', 'Опыт должен соответствовать уровню: если его мало, при следующем получении опыта игра понизит уровень. Надёжнее поднимать опыт.'),
     },
-    { kind: 'number', path: p('exp'), label: 'Опыт (текущего класса)', min: 0, max: 99_999_999 },
+    { kind: 'number', path: p('exp'), label: t('Experience (current class)', 'Опыт (текущего класса)'), min: 0, max: 99_999_999 },
     { kind: 'number', path: p('hp'), label: 'HP', min: 0, max: 999_999 },
     { kind: 'number', path: p('mp'), label: 'MP', min: 0, max: 9999 },
     { kind: 'number', path: p('tp'), label: 'TP', min: 0, max: 100 },
     {
-      kind: 'group', label: 'Бонусы характеристик', collapsed: true,
-      fields: PARAMS.slice(0, paramsCount).map((label, j): Field => ({ kind: 'number', path: p(`params.${j}`), label, min: -9999, max: 99_999, hint: 'Прибавка к базовому значению класса' })),
+      kind: 'group', label: t('Stat bonuses', 'Бонусы характеристик'), collapsed: true,
+      fields: PARAMS.slice(0, paramsCount).map((label, j): Field => ({ kind: 'number', path: p(`params.${j}`), label, min: -9999, max: 99_999, hint: t("Added to the class's base value", 'Прибавка к базовому значению класса') })),
     },
   ];
 }
@@ -183,31 +183,31 @@ export default defineModule<MzSave>({
       tabs: [
         {
           id: 'party',
-          label: 'Отряд',
+          label: t('Party', 'Отряд'),
           fields: [
-            { kind: 'number', path: 'gold', label: 'Золото', min: 0, max: 99_999_999 },
-            { kind: 'number', path: 'steps', label: 'Шаги', min: 0, max: 999_999_999 },
+            { kind: 'number', path: 'gold', label: t('Gold', 'Золото'), min: 0, max: 99_999_999 },
+            { kind: 'number', path: 'steps', label: t('Steps', 'Шаги'), min: 0, max: 999_999_999 },
           ],
         },
         {
           id: 'actors',
-          label: 'Герои',
-          fields: save.actors.map((a, i): Field => ({ kind: 'group', label: `${a.name} · ур. ${a.level}`, fields: actorFields(i, a.params.length) })),
+          label: t('Heroes', 'Герои'),
+          fields: save.actors.map((a, i): Field => ({ kind: 'group', label: t(`${a.name} · Lv ${a.level}`, `${a.name} · ур. ${a.level}`), fields: actorFields(i, a.params.length) })),
         },
         {
           id: 'items',
-          label: 'Инвентарь',
+          label: t('Inventory', 'Инвентарь'),
           fields: [
             {
-              kind: 'list', path: 'inventory', label: 'Что есть в сумке (0 — убрать)', itemLabel: '{label} #{id}: {count}',
-              fields: [{ kind: 'number', path: 'count', label: 'Количество', min: 0, max: 99 }],
+              kind: 'list', path: 'inventory', label: t('In the bag (0 removes the item)', 'Что есть в сумке (0 — убрать)'), itemLabel: t('{labelEn} #{id}: {count}', '{labelRu} #{id}: {count}'),
+              fields: [{ kind: 'number', path: 'count', label: t('Count', 'Количество'), min: 0, max: 99 }],
             },
             {
-              kind: 'group', label: 'Добавить по ID из базы игры',
+              kind: 'group', label: t("Add by ID from the game's database", 'Добавить по ID из базы игры'),
               fields: [
-                { kind: 'select', path: 'add.kind', label: 'Тип', options: KINDS.map((k) => ({ value: k.key, label: k.label })) },
-                { kind: 'number', path: 'add.id', label: 'ID', min: 0, max: 9999, hint: 'Номер из базы данных игры; 0 — ничего не добавлять. Названия модуль не знает.' },
-                { kind: 'number', path: 'add.count', label: 'Количество', min: 1, max: 99 },
+                { kind: 'select', path: 'add.kind', label: t('Type', 'Тип'), options: KINDS.map((k) => ({ value: k.key, label: k.label })) },
+                { kind: 'number', path: 'add.id', label: 'ID', min: 0, max: 9999, hint: t("The number from the game's database; 0 adds nothing. The module does not know item names.", 'Номер из базы данных игры; 0 — ничего не добавлять. Названия модуль не знает.') },
+                { kind: 'number', path: 'add.count', label: t('Count', 'Количество'), min: 1, max: 99 },
               ],
             },
           ],

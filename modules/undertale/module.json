@@ -3,14 +3,55 @@
   "game": "Undertale",
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["savemancer"],
+  "authors": [
+    "savemancer"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
-  "files": [{ "pattern": "file0", "description": "основное сохранение (без расширения); file8/file9 — служебные, их не трогайте" }],
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "file0",
+      "description": {
+        "en": "main save (no extension); file8/file9 are internal — leave them alone",
+        "ru": "основное сохранение (без расширения); file8/file9 — служебные, их не трогайте"
+      }
+    }
+  ],
   "saveLocations": {
-    "pc": ["%LOCALAPPDATA%\\UNDERTALE\\file0", "~/.config/UNDERTALE/file0  (Linux, нативная версия)"]
+    "pc": [
+      "%LOCALAPPDATA%\\UNDERTALE\\file0",
+      {
+        "en": "~/.config/UNDERTALE/file0  (Linux, native version)",
+        "ru": "~/.config/UNDERTALE/file0  (Linux, нативная версия)"
+      }
+    ]
   },
-  "references": ["https://github.com/Cofeiini/UndertaleSaveEditor", "https://github.com/crumblingstatue/FloweysTimeMachine"],
-  "description": "Редактор сохранений Undertale: имя, LV, опыт, золото и счётчик убийств.",
-  "features": ["Имя персонажа", "LV — макс. HP пересчитывается по формуле игры", "Опыт (EXP) и золото", "Счётчик убийств"]
+  "references": [
+    "https://github.com/Cofeiini/UndertaleSaveEditor",
+    "https://github.com/crumblingstatue/FloweysTimeMachine"
+  ],
+  "description": {
+    "en": "Undertale save editor: name, LV, EXP, gold and kill counter.",
+    "ru": "Редактор сохранений Undertale: имя, LV, опыт, золото и счётчик убийств."
+  },
+  "features": [
+    {
+      "en": "Character name",
+      "ru": "Имя персонажа"
+    },
+    {
+      "en": "LV — max HP is recalculated with the game's formula",
+      "ru": "LV — макс. HP пересчитывается по формуле игры"
+    },
+    {
+      "en": "EXP and gold",
+      "ru": "Опыт (EXP) и золото"
+    },
+    {
+      "en": "Kill counter",
+      "ru": "Счётчик убийств"
+    }
+  ]
 }

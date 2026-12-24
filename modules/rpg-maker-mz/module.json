@@ -1,16 +1,62 @@
 {
   "id": "rpg-maker-mz",
-  "game": "Игры на RPG Maker MZ",
+  "game": {
+    "en": "RPG Maker MZ",
+    "ru": "Игры на RPG Maker MZ"
+  },
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["savemancer"],
+  "authors": [
+    "savemancer"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
-  "files": [{ "pattern": "*.rmmzsave", "description": "file1.rmmzsave, file2.rmmzsave … (не global.rmmzsave и не config.rmmzsave)" }],
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "*.rmmzsave",
+      "description": {
+        "en": "file1.rmmzsave, file2.rmmzsave … (not global.rmmzsave or config.rmmzsave)",
+        "ru": "file1.rmmzsave, file2.rmmzsave … (не global.rmmzsave и не config.rmmzsave)"
+      }
+    }
+  ],
   "saveLocations": {
-    "pc": ["<папка игры>\\save\\file1.rmmzsave", "<папка игры>/save/  (Linux, Steam Deck — внутри папки игры)"]
+    "pc": [
+      {
+        "en": "<game folder>\\save\\file1.rmmzsave",
+        "ru": "<папка игры>\\save\\file1.rmmzsave"
+      },
+      {
+        "en": "<game folder>/save/  (Linux, Steam Deck — inside the game folder)",
+        "ru": "<папка игры>/save/  (Linux, Steam Deck — внутри папки игры)"
+      }
+    ]
   },
-  "references": ["https://github.com/tonbijp/RPGMakerMZ/blob/master/Reference/StorageManager.md"],
-  "description": "Универсальный редактор сохранений для игр на RPG Maker MZ: золото, предметы, уровень, HP/MP и бонусы характеристик героев.",
-  "features": ["Золото и шаги", "Количество предметов, оружия и брони; добавление по ID", "Имя, уровень, опыт, HP, MP, TP героев", "Бонусы характеристик: макс. HP/MP, атака, защита, магия, магическая защита, ловкость, удача"]
+  "references": [
+    "https://github.com/tonbijp/RPGMakerMZ/blob/master/Reference/StorageManager.md"
+  ],
+  "description": {
+    "en": "A universal save editor for RPG Maker MZ games: gold, items, hero levels, HP/MP and stat bonuses.",
+    "ru": "Универсальный редактор сохранений для игр на RPG Maker MZ: золото, предметы, уровень, HP/MP и бонусы характеристик героев."
+  },
+  "features": [
+    {
+      "en": "Gold and steps",
+      "ru": "Золото и шаги"
+    },
+    {
+      "en": "Item, weapon and armor counts; add by ID",
+      "ru": "Количество предметов, оружия и брони; добавление по ID"
+    },
+    {
+      "en": "Hero name, level, experience, HP, MP, TP",
+      "ru": "Имя, уровень, опыт, HP, MP, TP героев"
+    },
+    {
+      "en": "Stat bonuses: Max HP/MP, Attack, Defense, M.Attack, M.Defense, Agility, Luck",
+      "ru": "Бонусы характеристик: макс. HP/MP, атака, защита, магия, магическая защита, ловкость, удача"
+    }
+  ]
 }

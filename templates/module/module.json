@@ -3,12 +3,36 @@
   "game": "__GAME__",
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["your-github-username"],
+  "authors": [
+    "your-github-username"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
-  "files": [{ "pattern": "*.sav", "description": "Файл сохранения" }],
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "*.sav",
+      "description": {
+        "en": "Save file",
+        "ru": "Файл сохранения"
+      }
+    }
+  ],
   "saveLocations": {
-    "pc": ["TODO: путь к сейвам"]
+    "pc": [
+      "TODO: path to saves"
+    ]
   },
-  "references": []
+  "references": [],
+  "description": {
+    "en": "TODO: what the editor can change",
+    "ru": "TODO: что умеет редактор"
+  },
+  "features": [
+    {
+      "en": "TODO",
+      "ru": "TODO"
+    }
+  ]
 }

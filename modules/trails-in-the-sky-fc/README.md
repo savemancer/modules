@@ -1,66 +1,66 @@
 # The Legend of Heroes: Trails in the Sky FC
 
-Steam-версия (`ed6_win.exe`, appid 251150). Проверено на сейвах размером 212 160 байт.
+Steam version (`ed6_win.exe`, appid 251150). Tested on saves of 212,160 bytes.
 
-## Проверено в игре (0.2.0)
+## Tested in game (0.2.0)
 
-| Правка | Результат |
+| Edit | Result |
 |---|---|
-| Мира 7976 → 50000 (глава 1) | ✔ отображается 50000 |
-| Уровень Эстель 24 → 30 (глава 3) | ✔ L30, EXP 9000, NEXT 9610; HP макс. и характеристики игра пересчитала сама |
-| Уровень Эстель 7 → 15 (пролог) | ✔ сейв загружается |
-| Maple Cookie 1 → 6 (пролог) | ✔ сейв загружается |
+| Mira 7976 → 50000 (chapter 1) | ✔ shows 50000 |
+| Estelle level 24 → 30 (chapter 3) | ✔ L30, EXP 9000, NEXT 9610; the game recalculated max HP and stats itself |
+| Estelle level 7 → 15 (prologue) | ✔ the save loads |
+| Maple Cookie 1 → 6 (prologue) | ✔ the save loads |
 
-Фикстура `early.sav` — ручной сейв пролога, который падает при загрузке в текущей версии игры **и без правок**;
-для тестов разбора он годится, для проверки в игре — нет.
+The `early.sav` fixture is a manual prologue save that crashes on load in the current game version **even without edits**;
+it is fine for parsing tests but not for in-game checks.
 
-## Где лежат сейвы
+## Where the saves are
 
-Сохранения синхронизируются через Steam Cloud и лежат в `Steam/userdata/<ID Steam>/251150/remote/FC/`:
-`Auto0.sav`…`Auto9.sav` — автосохранения, `SVDAT###.SAV` — ручные.
+Saves are synced through Steam Cloud and live in `Steam/userdata/<Steam ID>/251150/remote/FC/`:
+`Auto0.sav`…`Auto9.sav` are autosaves, `SVDAT###.SAV` are manual saves.
 
-**Отредактированным файлом нужно заменить уже существующий сейв.** Игра получает список файлов через Steam Cloud,
-и новый файл (например, `SVDAT003.SAV` в пустой слот) она не увидит.
+**Replace an existing save with the edited file.** The game gets its file list from Steam Cloud,
+so it will not see a new file (for example, `SVDAT003.SAV` in an empty slot).
 
-**Перед заменой файла закройте игру.** Если Steam при следующем запуске предложит выбрать между локальной
-и облачной версией — выберите локальную.
+**Close the game before replacing the file.** If Steam offers to choose between the local and cloud
+versions on the next launch, choose the local one.
 
-## Формат (little-endian, контрольной суммы нет)
+## Format (little-endian, no checksum)
 
-| Offset | Размер | Поле |
-|-------:|-------:|------|
-| 0x00000 | 3 × f32 | позиция героя на карте |
-| 0x0000C | u32 | счётчик игрового времени |
-| 0x23E38 | 8 × u32 | отряд: id персонажа или 0xFF |
-| 0x23E58 | 8 × 52 | персонажи (порядок: Estelle, Joshua, Scherazard, Olivier, Kloe, Agate, Tita, Zin) |
-| 0x24C88 | 1024 × (u16 id, u16 кол-во) | инвентарь, заполнен с начала без пропусков |
-| 0x25C88 | u32 | мира |
-| 0x25C8C | u16 | BP (очки гильдии брейсеров) |
-| 0x25C90 | 7 × u32 | сепиты: земля, вода, огонь, ветер, время, пространство, мираж |
+| Offset | Size | Field |
+|-------:|-----:|-------|
+| 0x00000 | 3 × f32 | hero position on the map |
+| 0x0000C | u32 | play time counter |
+| 0x23E38 | 8 × u32 | party: character id or 0xFF |
+| 0x23E58 | 8 × 52 | characters (order: Estelle, Joshua, Scherazard, Olivier, Kloe, Agate, Tita, Zin) |
+| 0x24C88 | 1024 × (u16 id, u16 count) | inventory, filled from the start without gaps |
+| 0x25C88 | u32 | Mira |
+| 0x25C8C | u16 | BP (Bracer Guild points) |
+| 0x25C90 | 7 × u32 | Sepith: earth, water, fire, wind, time, space, mirage |
 
-Запись персонажа (52 байта): `u16` level, HP max, HP, EP max, EP, CP · `u32` EXP (+0x0C) ·
-`u16` STR, DEF, ATS, ADF, DEX, AGL, MOV, SPD (+0x10…+0x1E) · `u16` CP max (+0x20) · остальное не исследовано.
+Character record (52 bytes): `u16` level, max HP, HP, max EP, EP, CP · `u32` EXP (+0x0C) ·
+`u16` STR, DEF, ATS, ADF, DEX, AGL, MOV, SPD (+0x10…+0x1E) · `u16` max CP (+0x20) · the rest is unexplored.
 
-Отсутствие контрольной суммы проверено перебором (суммы байт/слов, CRC32) по нескольким сейвам.
+The absence of a checksum was verified by brute force (byte/word sums, CRC32) over several saves.
 
-## Данные игры
+## Game data
 
-`src/data.ts` сгенерирован из `ED6_DT02.dat` (`T_ITEM`, `T_ITEM2`, `T_EXP`, `T_STATUS`): только названия предметов
-и числовые таблицы.
+`src/data.ts` is generated from `ED6_DT02.dat` (`T_ITEM`, `T_ITEM2`, `T_EXP`, `T_STATUS`): item names
+and numeric tables only.
 
-- Порог EXP для уровня N — `EXP_TABLE[N]` = 10·N² (сверено с сейвами: Эстель L7 / 562 EXP, Агата L26 / 6941 EXP).
-  Последний порог — уровень 55.
-- **Игра пересчитывает HP/EP/CP макс. и характеристики при загрузке** по уровню и экипировке — в файле лежит кэш.
-  Проверено: после смены уровня 24 → 30 модуль записал HP макс. 1587 / STR 160 / DEF 134 / ATS 120,
-  игра показала 1630 / 162 / 132 / 124. Поэтому в редакторе эти поля только для чтения.
-- Уровень, EXP, текущие HP/EP/CP игра берёт из файла как есть (NEXT в игре = 10·(N+1)², что подтверждает таблицу EXP).
-- При смене уровня модуль ставит EXP на порог, а кэш характеристик и HP — на оценку по таблице роста
-  (база + прежний бонус экипировки). Поля, которые пользователь поменял вручную, не трогаются.
+- The EXP threshold for level N is `EXP_TABLE[N]` = 10·N² (checked against saves: Estelle L7 / 562 EXP, Agate L26 / 6941 EXP).
+  The last threshold is level 55.
+- **The game recalculates max HP/EP/CP and stats on load** from level and equipment — the file holds a cache.
+  Verified: after changing the level 24 → 30 the module wrote max HP 1587 / STR 160 / DEF 134 / ATS 120,
+  and the game showed 1630 / 162 / 132 / 124. That is why these fields are read-only in the editor.
+- The game takes level, EXP and current HP/EP/CP from the file as is (NEXT in game = 10·(N+1)², which confirms the EXP table).
+- On a level change the module sets EXP to the threshold and the stats/HP cache to an estimate from the growth table
+  (base + previous equipment bonus). Fields the user edited by hand are left alone.
 
-## Что можно редактировать
+## What can be edited
 
-- мира, BP, сепиты;
-- уровень, EXP и текущие HP/EP/CP всех 8 персонажей (характеристики игра пересчитывает сама);
-- количество любого из 366 предметов (0 — убрать предмет). Порядок уже имеющихся предметов сохраняется.
+- Mira, BP, Sepith;
+- level, EXP and current HP/EP/CP of all 8 characters (the game recalculates stats itself);
+- the count of any of 366 items (0 removes the item). The order of existing items is preserved.
 
-Состав отряда не редактируется.
+The party lineup is not editable.

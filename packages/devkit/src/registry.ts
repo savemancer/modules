@@ -1,10 +1,10 @@
-import type { GameModule, ModuleManifest } from '@savemancer/sdk';
+import { resolveText, type GameModule, type ModuleManifest } from '@savemancer/sdk';
 
 const manifests = import.meta.glob<ModuleManifest>('../../../modules/*/module.json', { eager: true, import: 'default' });
 const loaders = import.meta.glob<GameModule>('../../../modules/*/src/index.ts', { import: 'default' });
 
 export function listManifests(): ModuleManifest[] {
-  return Object.values(manifests).sort((a, b) => a.game.localeCompare(b.game));
+  return Object.values(manifests).sort((a, b) => resolveText(a.game, 'en').localeCompare(resolveText(b.game, 'en')));
 }
 
 export function loadModule(id: string): Promise<GameModule> {

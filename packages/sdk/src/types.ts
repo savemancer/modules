@@ -8,6 +8,27 @@ export const SDK_VERSION = '0.1.0';
 
 export type Platform = 'pc' | 'switch' | 'ps4' | 'ps5' | 'xbox' | 'mobile' | 'other';
 
+/** Языки интерфейса сайта. Английский обязателен, остальные — по желанию. */
+export type Locale = 'en' | 'ru';
+export const LOCALES: readonly Locale[] = ['en', 'ru'];
+
+/**
+ * Текст для пользователя: одна строка (без перевода) или переводы `{ en, ru }`.
+ * Сайт выбирает язык страницы; если перевода нет — английский.
+ */
+export type Text = string | ({ en: string } & Partial<Record<Locale, string>>);
+
+/** Переведённая строка: t('Gold', 'Золото') */
+export function t(en: string, ru: string): Text {
+  return { en, ru };
+}
+
+export function resolveText(text: Text | undefined, locale: Locale): string {
+  if (text === undefined) return '';
+  if (typeof text === 'string') return text;
+  return text[locale] ?? text.en;
+}
+
 /** Один файл сохранения. Некоторые игры хранят сейв в нескольких файлах. */
 export interface SaveFile {
   name: string;
@@ -19,7 +40,7 @@ export interface ModuleManifest {
   /** kebab-case, совпадает с именем папки: "trails-in-the-sky-fc" */
   id: string;
   /** Отображаемое название игры */
-  game: string;
+  game: Text;
   /** semver модуля */
   version: string;
   /** Совместимая версия SDK (semver range) */
@@ -28,23 +49,23 @@ export interface ModuleManifest {
   status: 'experimental' | 'beta' | 'stable';
   platforms: Platform[];
   /** Какие файлы ожидает модуль (glob по имени файла) */
-  files: { pattern: string; description?: string; optional?: boolean }[];
+  files: { pattern: string; description?: Text; optional?: boolean }[];
   /** Подсказки пользователю, где искать сейв на каждой платформе */
-  saveLocations?: Partial<Record<Platform, string[]>>;
+  saveLocations?: Partial<Record<Platform, Text[]>>;
   /** Ссылки на исследования формата, если есть */
   references?: string[];
   /** Одно-два предложения о редакторе для страницы игры и поисковиков */
-  description?: string;
+  description?: Text;
   /** Что можно изменить — короткие пункты для страницы игры: «Мира и сепиты», «Уровень и EXP персонажей» */
-  features?: string[];
+  features?: Text[];
 }
 
 /** Путь к значению внутри данных модуля: "party.0.hp" */
 export type DataPath = string;
 
 interface FieldBase {
-  label: string;
-  hint?: string;
+  label: Text;
+  hint?: Text;
   readonly?: boolean;
 }
 
@@ -72,7 +93,7 @@ export interface ToggleField extends FieldBase {
 export interface SelectField extends FieldBase {
   kind: 'select';
   path: DataPath;
-  options: { value: number | string; label: string }[];
+  options: { value: number | string; label: Text }[];
 }
 
 export interface GroupField extends FieldBase {
@@ -86,7 +107,7 @@ export interface ListField extends FieldBase {
   kind: 'list';
   path: DataPath;
   /** Шаблон заголовка элемента: "{name} (Lv {level})" */
-  itemLabel: string;
+  itemLabel: Text;
   fields: Field[];
 }
 
@@ -94,7 +115,7 @@ export type Field = NumberField | TextField | ToggleField | SelectField | GroupF
 
 export interface EditorTab {
   id: string;
-  label: string;
+  label: Text;
   fields: Field[];
 }
 
@@ -104,7 +125,7 @@ export interface EditorSchema {
 
 export interface ValidationIssue {
   path: DataPath;
-  message: string;
+  message: Text;
   severity: 'error' | 'warning';
 }
 
@@ -129,8 +150,12 @@ export interface GameModule<T = unknown> {
 }
 
 export class SaveFormatError extends Error {
-  constructor(message: string) {
-    super(message);
+  /** Сообщение для пользователя на всех языках; message — английская версия */
+  readonly text: Text;
+
+  constructor(message: Text) {
+    super(resolveText(message, 'en'));
+    this.text = message;
     this.name = 'SaveFormatError';
   }
 }

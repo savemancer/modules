@@ -1,13 +1,13 @@
 # Celeste
 
-Слоты `0.celeste`, `1.celeste`, `2.celeste` (не `settings.celeste`). **Закройте игру** перед заменой.
+Slots `0.celeste`, `1.celeste`, `2.celeste` (not `settings.celeste`). **Close the game** before replacing a file.
 
-## Формат
+## Format
 
-XML (.NET XmlSerializer), корень `<SaveData>`. Модуль меняет только текст прямых потомков корня
+XML (.NET XmlSerializer), root `<SaveData>`. The module changes only the text of direct children of the root
 (`UnlockedAreas`, `CheatMode`, `AssistMode`, `VariantMode`, `TotalDeaths`, `TotalJumps`, `TotalWallJumps`, `TotalDashes`);
-одноимённые теги внутри `<Areas>` не затрагиваются. Показываются только поля, которые есть в файле.
+same-named tags inside `<Areas>` are not touched. Only fields present in the file are shown.
 
-## Статус
+## Status
 
-**experimental** — синтетический файл. Нужна проверка на настоящих сейвах.
+**experimental** — synthetic file. Needs checking on real saves.

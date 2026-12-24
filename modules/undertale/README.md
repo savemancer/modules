@@ -1,16 +1,16 @@
 # Undertale
 
-`file0` — основное сохранение. **Закройте игру** перед заменой. Файлы `file8`, `file9` и `undertale.ini` модуль не правит.
+`file0` is the main save. **Close the game** before replacing it. The module does not touch `file8`, `file9` or `undertale.ini`.
 
-## Формат
+## Format
 
-Текст, одно значение на строку (~549 строк). Используемые строки (нумерация с 1): 1 — имя, 2 — LV, 3 — макс. HP,
-10 — EXP, 11 — золото, 12 — убийства. Остальные строки и переводы строк сохраняются как есть.
-Раскладка — по открытым редакторам [UndertaleSaveEditor](https://github.com/Cofeiini/UndertaleSaveEditor) и
-[Flowey's Time Machine](https://github.com/crumblingstatue/FloweysTimeMachine) (код не заимствован).
+Text, one value per line (~549 lines). Lines used (numbered from 1): 1 — name, 2 — LV, 3 — max HP,
+10 — EXP, 11 — gold, 12 — kills. All other lines and line endings are kept as is.
+The layout follows the open-source editors [UndertaleSaveEditor](https://github.com/Cofeiini/UndertaleSaveEditor) and
+[Flowey's Time Machine](https://github.com/crumblingstatue/FloweysTimeMachine) (no code was copied).
 
-При смене LV модуль ставит макс. HP по формуле игры: 16 + 4 × LV (на LV 20 — 99).
+On an LV change the module sets max HP with the game's formula: 16 + 4 × LV (99 at LV 20).
 
-## Статус
+## Status
 
-**experimental** — синтетический файл. Нужна проверка на настоящем `file0`.
+**experimental** — synthetic file. Needs checking on a real `file0`.

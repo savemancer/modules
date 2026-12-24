@@ -1,14 +1,14 @@
 # __GAME__
 
-## Где лежат сейвы
+## Where the saves are
 
 TODO
 
-## Формат
+## Format
 
-Опишите структуру файла: оффсеты, типы, контрольные суммы, шифрование/сжатие.
-Ссылки на чужие исследования — в `references` в module.json.
+Describe the file structure: offsets, types, checksums, encryption/compression.
+Put links to other people's research in `references` in module.json.
 
-## Что можно редактировать
+## What can be edited
 
 - TODO

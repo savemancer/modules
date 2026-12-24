@@ -8,8 +8,7 @@ import {
   type GvasFile,
   type GvasProperty,
   type GvasValue,
-  type SaveFile,
-} from '@savemancer/sdk';
+  type SaveFile, t } from '@savemancer/sdk';
 
 // Сохранение — GVAS (Unreal Engine 5.4). Поля структур имеют суффикс вида _49_97AB…, ищем по префиксу.
 const SAVE_CLASS_MARKER = 'BP_SaveGameObject';
@@ -19,11 +18,11 @@ const HERO_NAMES: Record<string, string> = { Frey: 'Gustave' };
 
 /** ECharacterAttribute::NewEnumeratorN → атрибут. Порядок сверен по сейвам частично — см. README. */
 const ATTRIBUTES = [
-  { key: 'a0', enumValue: 'ECharacterAttribute::NewEnumerator0', label: 'Живучесть (Vitality)' },
-  { key: 'a1', enumValue: 'ECharacterAttribute::NewEnumerator1', label: 'Сила (Might)' },
-  { key: 'a3', enumValue: 'ECharacterAttribute::NewEnumerator3', label: 'Ловкость (Agility)' },
-  { key: 'a4', enumValue: 'ECharacterAttribute::NewEnumerator4', label: 'Защита (Defense)' },
-  { key: 'a5', enumValue: 'ECharacterAttribute::NewEnumerator5', label: 'Удача (Luck)' },
+  { key: 'a0', enumValue: 'ECharacterAttribute::NewEnumerator0', label: t('Vitality', 'Живучесть (Vitality)') },
+  { key: 'a1', enumValue: 'ECharacterAttribute::NewEnumerator1', label: t('Might', 'Сила (Might)') },
+  { key: 'a3', enumValue: 'ECharacterAttribute::NewEnumerator3', label: t('Agility', 'Ловкость (Agility)') },
+  { key: 'a4', enumValue: 'ECharacterAttribute::NewEnumerator4', label: t('Defense', 'Защита (Defense)') },
+  { key: 'a5', enumValue: 'ECharacterAttribute::NewEnumerator5', label: t('Luck', 'Удача (Luck)') },
 ] as const;
 /** Сверено по сейвам: на каждом уровне игра даёт 3 очка атрибутов */
 const ATTRIBUTE_POINTS_PER_LEVEL = 3;
@@ -60,7 +59,7 @@ export interface E33Save {
 
 function single(files: SaveFile[]): SaveFile {
   const file = files[0];
-  if (files.length !== 1 || !file) throw new SaveFormatError('ожидается один файл EXPEDITION_*.sav');
+  if (files.length !== 1 || !file) throw new SaveFormatError(t('expected a single EXPEDITION_*.sav file', 'ожидается один файл EXPEDITION_*.sav'));
   return file;
 }
 
@@ -68,12 +67,12 @@ const fieldName = (name: string) => name.replace(/_\d+_[0-9A-F]{32}$/, '');
 const field = (props: GvasProperty[], name: string) => props.find((p) => fieldName(p.name) === name);
 
 function intOf(prop: GvasProperty | undefined, what: string): number {
-  if (prop?.value.kind !== 'int') throw new SaveFormatError(`не найдено поле ${what}`);
+  if (prop?.value.kind !== 'int') throw new SaveFormatError(t(`field ${what} not found`, `не найдено поле ${what}`));
   return prop.value.value;
 }
 
 function mapOf(prop: GvasProperty | undefined, what: string): Extract<GvasValue, { kind: 'map' }> {
-  if (prop?.value.kind !== 'map') throw new SaveFormatError(`не найден словарь ${what}`);
+  if (prop?.value.kind !== 'map') throw new SaveFormatError(t(`map ${what} not found`, `не найден словарь ${what}`));
   return prop.value;
 }
 
@@ -163,7 +162,7 @@ function serialize(save: E33Save, original: SaveFile[]): SaveFile[] {
       if (!seen.has(id) && count > 0) map.entries.push([{ kind: 'string', value: id }, { kind: 'int', value: count }]);
     }
   } else if (Object.values(save.resources).some((n) => n > 0)) {
-    throw new RangeError('в этом сохранении ещё нет инвентаря — добавлять предметы нельзя');
+    throw new SaveFormatError(t('this save has no inventory yet — items cannot be added', 'в этом сохранении ещё нет инвентаря — добавлять предметы нельзя'));
   }
 
   return [{ name: source.name, data: serializeGvas(g) }];
@@ -172,12 +171,12 @@ function serialize(save: E33Save, original: SaveFile[]): SaveFile[] {
 function heroFields(i: number): Field[] {
   return [
     {
-      kind: 'number', path: `heroes.${i}.level`, label: 'Уровень', min: 1, max: MAX_LEVEL,
-      hint: `За каждый уровень игра даёт ${ATTRIBUTE_POINTS_PER_LEVEL} очка атрибутов — новые очки распределите в игре. Опыт начнётся с нуля.`,
+      kind: 'number', path: `heroes.${i}.level`, label: t('Level', 'Уровень'), min: 1, max: MAX_LEVEL,
+      hint: t(`Each level gives ${ATTRIBUTE_POINTS_PER_LEVEL} attribute points — spend the new ones in game. Experience starts from zero.`, `За каждый уровень игра даёт ${ATTRIBUTE_POINTS_PER_LEVEL} очка атрибутов — новые очки распределите в игре. Опыт начнётся с нуля.`),
     },
-    { kind: 'number', path: `heroes.${i}.experience`, label: 'Опыт в текущем уровне', min: 0, max: 10_000_000 },
+    { kind: 'number', path: `heroes.${i}.experience`, label: t('Experience in current level', 'Опыт в текущем уровне'), min: 0, max: 10_000_000 },
     {
-      kind: 'group', label: 'Распределённые очки атрибутов',
+      kind: 'group', label: t('Assigned attribute points', 'Распределённые очки атрибутов'),
       fields: ATTRIBUTES.map((a): Field => ({ kind: 'number', path: `heroes.${i}.attributes.${a.key}`, label: a.label, min: 0, max: 99 })),
     },
   ];
@@ -197,15 +196,15 @@ export default defineModule<E33Save>({
     const resourceIds = Object.keys(save.resources).sort((a, b) => humanize(a).localeCompare(humanize(b)));
     return {
       tabs: [
-        { id: 'general', label: 'Общее', fields: [{ kind: 'number', path: 'gold', label: 'Золото', min: 0, max: 99_999_999 }] },
+        { id: 'general', label: t('General', 'Общее'), fields: [{ kind: 'number', path: 'gold', label: t('Gold', 'Золото'), min: 0, max: 99_999_999 }] },
         {
           id: 'heroes',
-          label: 'Персонажи',
+          label: t('Characters', 'Персонажи'),
           fields: save.heroes.map((h, i): Field => ({ kind: 'group', label: h.name, fields: heroFields(i) })),
         },
         {
           id: 'items',
-          label: 'Материалы и расходники',
+          label: t('Materials and consumables', 'Материалы и расходники'),
           fields: resourceIds.map((id): Field => ({ kind: 'number', path: `resources.${id}`, label: humanize(id), hint: id, min: 0, max: 999 })),
         },
       ],
@@ -217,7 +216,7 @@ export default defineModule<E33Save>({
       const spent = Object.values(h.attributes).reduce((s, n) => s + n, 0);
       const available = h.level * ATTRIBUTE_POINTS_PER_LEVEL;
       return spent > available
-        ? [{ path: `heroes.${i}.level`, message: `Распределено ${spent} очков атрибутов, а уровень даёт ${available}`, severity: 'warning' as const }]
+        ? [{ path: `heroes.${i}.level`, message: t(`${spent} attribute points assigned, but the level gives ${available}`, `Распределено ${spent} очков атрибутов, а уровень даёт ${available}`), severity: 'warning' as const }]
         : [];
     });
   },

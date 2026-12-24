@@ -3,17 +3,53 @@
   "game": "Stardew Valley",
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["savemancer"],
+  "authors": [
+    "savemancer"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
-  "files": [{ "pattern": "<Имя>_<число>", "description": "основной файл фермы без расширения — с тем же именем, что и папка (не SaveGameInfo)" }],
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "<Name>_<number>",
+      "description": {
+        "en": "main farm file without an extension, named like its folder (not SaveGameInfo)",
+        "ru": "основной файл фермы без расширения — с тем же именем, что и папка (не SaveGameInfo)"
+      }
+    }
+  ],
   "saveLocations": {
     "pc": [
-      "%APPDATA%\\StardewValley\\Saves\\<Имя>_<число>\\",
-      "~/.config/StardewValley/Saves/<Имя>_<число>/  (Linux, Steam Deck)"
+      {
+        "en": "%APPDATA%\\StardewValley\\Saves\\<Name>_<number>\\",
+        "ru": "%APPDATA%\\StardewValley\\Saves\\<Имя>_<число>\\"
+      },
+      {
+        "en": "~/.config/StardewValley/Saves/<Name>_<number>/  (Linux, Steam Deck)",
+        "ru": "~/.config/StardewValley/Saves/<Имя>_<число>/  (Linux, Steam Deck)"
+      }
     ]
   },
-  "references": ["https://github.com/MouseyPounds/stardew-checkup"],
-  "description": "Редактор сохранений Stardew Valley (ПК): деньги, Qi-самоцветы, клубные монеты, здоровье, энергия, уровни и опыт навыков.",
-  "features": ["Деньги, Qi-самоцветы, монеты казино", "Максимальные здоровье и энергия", "Уровни и опыт навыков: земледелие, рыбалка, собирательство, шахтёрство, бой"]
+  "references": [
+    "https://github.com/MouseyPounds/stardew-checkup"
+  ],
+  "description": {
+    "en": "Stardew Valley save editor (PC): money, Qi Gems, Casino coins, health, energy, skill levels and experience.",
+    "ru": "Редактор сохранений Stardew Valley (ПК): деньги, Qi-самоцветы, клубные монеты, здоровье, энергия, уровни и опыт навыков."
+  },
+  "features": [
+    {
+      "en": "Money, Qi Gems, Casino coins",
+      "ru": "Деньги, Qi-самоцветы, монеты казино"
+    },
+    {
+      "en": "Max health and energy",
+      "ru": "Максимальные здоровье и энергия"
+    },
+    {
+      "en": "Skill levels and XP: Farming, Fishing, Foraging, Mining, Combat",
+      "ru": "Уровни и опыт навыков: земледелие, рыбалка, собирательство, шахтёрство, бой"
+    }
+  ]
 }

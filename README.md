@@ -2,51 +2,54 @@
 
 # Savemancer Modules
 
-Открытые модули игр для [Savemancer](https://savemancer.com) — онлайн-редактора сохранений.
+[English](README.md) · [Русский](README.ru.md)
 
-Сайт и API закрыты, а вся логика работы с конкретными играми — здесь, под MIT.
-Нет вашей игры? Напишите модуль — после ревью он появится на сайте.
+Open-source game modules for [Savemancer](https://savemancer.com/en/), an online game save editor.
 
-## Как это работает
+The site and API are closed source; all the game-specific logic lives here, under the MIT license.
+Don't see your game? Write a module — after a review it will appear on the site.
+
+## How it works
 
 ```
- браузер пользователя
+ user's browser
  ┌──────────────────────────────────────────────────────────┐
- │  UI сайта (закрыт)              Web Worker (без сети)     │
- │  ┌───────────────┐  файлы  ┌──────────────────────────┐   │
- │  │ выбор игры    │ ──────▶ │ модуль игры (этот репо)  │   │
- │  │ форма по схеме│ ◀────── │ parse → schema           │   │
- │  │ «скачать»     │ ──────▶ │ serialize → новые байты  │   │
+ │  site UI (closed)               Web Worker (no network)   │
+ │  ┌───────────────┐  files  ┌──────────────────────────┐   │
+ │  │ pick a game   │ ──────▶ │ game module (this repo)  │   │
+ │  │ form by schema│ ◀────── │ parse → schema           │   │
+ │  │ "download"    │ ──────▶ │ serialize → new bytes    │   │
  │  └───────────────┘         └──────────────────────────┘   │
  └──────────────────────────────────────────────────────────┘
 ```
 
-- **Сейв не покидает компьютер пользователя.** Модуль выполняется в браузере, сервер видит только каталог модулей.
-- **Модуль не пишет UI.** Он описывает поля декларативной схемой (`number`, `text`, `select`, `list`…), сайт рисует форму сам.
-- **Модуль — чистые функции над байтами:** без сети, DOM, таймеров. Это проверяется статически (`npm run validate`) и песочницей на сайте.
+- **The save never leaves the user's computer.** Modules run in the browser; the server only sees the module catalog.
+- **Modules don't build UI.** They describe fields with a declarative schema (`number`, `text`, `select`, `list`…), and the site renders the form.
+- **The site is bilingual (English and Russian).** Every user-facing text in a module is a pair: `t('Gold', 'Золото')`.
+- **A module is pure functions over bytes:** no network, DOM or timers. This is checked statically (`npm run validate`) and enforced by a sandbox on the site.
 
-## Быстрый старт
+## Quick start
 
 ```sh
 npm install
 npm run new-module -- persona-3-reload "Persona 3 Reload"
-npm run dev        # devkit на http://localhost:5173 — откройте свой сейв и проверьте редактор
-npm run check      # валидация + типы + тесты — то же, что в CI
+npm run dev        # devkit at http://localhost:5173 — open your save and try the editor
+npm run check      # validation + types + tests — the same as CI
 ```
 
-Подробно — в [CONTRIBUTING.md](CONTRIBUTING.md). Устройство — в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), деплой — в [docs/DEPLOY.md](docs/DEPLOY.md).
+Details are in [CONTRIBUTING.md](CONTRIBUTING.md). Internals (in Russian): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), deployment: [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Структура
+## Layout
 
-| Путь | Что это |
-|------|---------|
-| `packages/sdk` | Типы контракта, `BinaryReader/Writer`, чексуммы, тестовые хелперы |
-| `packages/devkit` | Локальный редактор для разработки модулей |
-| `modules/<id>` | Модули игр |
-| `modules/example-rpg` | Учебный модуль на вымышленном формате |
-| `templates/module` | Шаблон для `npm run new-module` |
-| `scripts/` | Валидация, сборка `dist/registry.json` |
+| Path | What it is |
+|------|------------|
+| `packages/sdk` | Module contract, `BinaryReader/Writer`, checksums, zlib/gzip, AES, NBT, GVAS (Unreal), translations `t()`, test helpers |
+| `packages/devkit` | Local editor for developing modules, with an EN/RU switch |
+| `modules/<id>` | Game modules |
+| `modules/example-rpg` | Tutorial module for a made-up format |
+| `templates/module` | Template for `npm run new-module` |
+| `scripts/` | Validation, building `dist/registry.json` |
 
-## Лицензия
+## License
 
-MIT. Создавая PR, вы соглашаетесь распространять свой модуль под MIT.
+MIT. By opening a PR you agree to distribute your module under the MIT license.

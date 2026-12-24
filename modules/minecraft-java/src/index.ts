@@ -1,4 +1,4 @@
-import { defineModule, gzipCompress, gzipDecompress, isGzip, nbtGet, parseNbt, SaveFormatError, serializeNbt, type Field, type NbtTag, type SaveFile } from '@savemancer/sdk';
+import { defineModule, gzipCompress, gzipDecompress, isGzip, nbtGet, parseNbt, SaveFormatError, serializeNbt, type Field, type NbtTag, type SaveFile, t, type Text } from '@savemancer/sdk';
 
 // level.dat / playerdata/*.dat — NBT (big-endian), обычно в gzip. Правим значения тегов, структура не меняется.
 
@@ -6,37 +6,37 @@ type Kind = 'int' | 'byte' | 'bool' | 'float' | 'long' | 'string';
 interface Spec {
   key: string;
   kind: Kind;
-  label: string;
+  label: Text;
   min?: number;
   max?: number;
-  options?: { value: number; label: string }[];
-  hint?: string;
+  options?: { value: number; label: Text }[];
+  hint?: Text;
 }
 
 const GAME_MODES = [
-  { value: 0, label: 'Выживание' },
-  { value: 1, label: 'Творческий' },
-  { value: 2, label: 'Приключение' },
-  { value: 3, label: 'Наблюдатель' },
+  { value: 0, label: t('Survival', 'Выживание') },
+  { value: 1, label: t('Creative', 'Творческий') },
+  { value: 2, label: t('Adventure', 'Приключение') },
+  { value: 3, label: t('Spectator', 'Наблюдатель') },
 ];
 
 const WORLD: Spec[] = [
-  { key: 'LevelName', kind: 'string', label: 'Название мира' },
-  { key: 'GameType', kind: 'int', label: 'Режим игры', options: GAME_MODES },
-  { key: 'Difficulty', kind: 'byte', label: 'Сложность', options: [{ value: 0, label: 'Мирная' }, { value: 1, label: 'Лёгкая' }, { value: 2, label: 'Нормальная' }, { value: 3, label: 'Сложная' }] },
-  { key: 'allowCommands', kind: 'bool', label: 'Читы (команды)' },
-  { key: 'hardcore', kind: 'bool', label: 'Хардкор' },
-  { key: 'DayTime', kind: 'long', label: 'Время суток (тики)', min: 0, max: 2 ** 52, hint: '0 — рассвет, 6000 — полдень, 13000 — ночь; 24000 тиков = сутки' },
-  { key: 'raining', kind: 'bool', label: 'Дождь' },
-  { key: 'thundering', kind: 'bool', label: 'Гроза' },
+  { key: 'LevelName', kind: 'string', label: t('World name', 'Название мира') },
+  { key: 'GameType', kind: 'int', label: t('Game mode', 'Режим игры'), options: GAME_MODES },
+  { key: 'Difficulty', kind: 'byte', label: t('Difficulty', 'Сложность'), options: [{ value: 0, label: t('Peaceful', 'Мирная') }, { value: 1, label: t('Easy', 'Лёгкая') }, { value: 2, label: t('Normal', 'Нормальная') }, { value: 3, label: t('Hard', 'Сложная') }] },
+  { key: 'allowCommands', kind: 'bool', label: t('Cheats (commands)', 'Читы (команды)') },
+  { key: 'hardcore', kind: 'bool', label: t('Hardcore', 'Хардкор') },
+  { key: 'DayTime', kind: 'long', label: t('Time of day (ticks)', 'Время суток (тики)'), min: 0, max: 2 ** 52, hint: t('0 — sunrise, 6000 — noon, 13000 — night; 24000 ticks = one day', '0 — рассвет, 6000 — полдень, 13000 — ночь; 24000 тиков = сутки') },
+  { key: 'raining', kind: 'bool', label: t('Rain', 'Дождь') },
+  { key: 'thundering', kind: 'bool', label: t('Thunderstorm', 'Гроза') },
 ];
 
 const PLAYER: Spec[] = [
-  { key: 'playerGameType', kind: 'int', label: 'Режим игрока', options: GAME_MODES },
-  { key: 'XpLevel', kind: 'int', label: 'Уровень опыта', min: 0, max: 21_863 },
-  { key: 'Health', kind: 'float', label: 'Здоровье', min: 0, max: 1024, hint: '20 = 10 сердец' },
-  { key: 'foodLevel', kind: 'int', label: 'Сытость', min: 0, max: 20 },
-  { key: 'foodSaturationLevel', kind: 'float', label: 'Насыщение', min: 0, max: 20 },
+  { key: 'playerGameType', kind: 'int', label: t('Player game mode', 'Режим игрока'), options: GAME_MODES },
+  { key: 'XpLevel', kind: 'int', label: t('XP level', 'Уровень опыта'), min: 0, max: 21_863 },
+  { key: 'Health', kind: 'float', label: t('Health', 'Здоровье'), min: 0, max: 1024, hint: t('20 = 10 hearts', '20 = 10 сердец') },
+  { key: 'foodLevel', kind: 'int', label: t('Hunger', 'Сытость'), min: 0, max: 20 },
+  { key: 'foodSaturationLevel', kind: 'float', label: t('Saturation', 'Насыщение'), min: 0, max: 20 },
 ];
 
 export interface McSave {
@@ -53,7 +53,7 @@ interface Loaded {
 
 function single(files: SaveFile[]): SaveFile {
   const file = files[0];
-  if (files.length !== 1 || !file) throw new SaveFormatError('ожидается один файл level.dat или playerdata/*.dat');
+  if (files.length !== 1 || !file) throw new SaveFormatError(t('expected a single level.dat or playerdata/*.dat file', 'ожидается один файл level.dat или playerdata/*.dat'));
   return file;
 }
 
@@ -64,14 +64,14 @@ function load(data: Uint8Array): Loaded {
     try {
       raw = gzipDecompress(data);
     } catch {
-      throw new SaveFormatError('повреждённый gzip');
+      throw new SaveFormatError(t('damaged gzip', 'повреждённый gzip'));
     }
   }
   const root = parseNbt(raw);
   const world = nbtGet(root.tag, 'Data');
   // level.dat: Data + Data.Player; playerdata/<UUID>.dat: поля игрока в корне
   const player = world ? nbtGet(world, 'Player') : nbtGet(root.tag, 'XpLevel') ? root.tag : undefined;
-  if (!world && !player) throw new SaveFormatError('это не level.dat и не файл игрока');
+  if (!world && !player) throw new SaveFormatError(t('this is neither level.dat nor a player file', 'это не level.dat и не файл игрока'));
   return { root, gzipped, world, player };
 }
 
@@ -131,8 +131,8 @@ export default defineModule<McSave>({
 
   schema(save) {
     const tabs = [];
-    if (Object.keys(save.world).length) tabs.push({ id: 'world', label: 'Мир', fields: fields('world', WORLD, save.world) });
-    if (Object.keys(save.player).length) tabs.push({ id: 'player', label: 'Игрок', fields: fields('player', PLAYER, save.player) });
+    if (Object.keys(save.world).length) tabs.push({ id: 'world', label: t('World', 'Мир'), fields: fields('world', WORLD, save.world) });
+    if (Object.keys(save.player).length) tabs.push({ id: 'player', label: t('Player', 'Игрок'), fields: fields('player', PLAYER, save.player) });
     return { tabs };
   },
 

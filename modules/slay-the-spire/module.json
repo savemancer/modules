@@ -3,17 +3,55 @@
   "game": "Slay the Spire",
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["savemancer"],
+  "authors": [
+    "savemancer"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
-  "files": [{ "pattern": "*.autosave", "description": "сохранение текущего забега: IRONCLAD.autosave, THE_SILENT.autosave, DEFECT.autosave, WATCHER.autosave" }],
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "*.autosave",
+      "description": {
+        "en": "current run save: IRONCLAD.autosave, THE_SILENT.autosave, DEFECT.autosave, WATCHER.autosave",
+        "ru": "сохранение текущего забега: IRONCLAD.autosave, THE_SILENT.autosave, DEFECT.autosave, WATCHER.autosave"
+      }
+    }
+  ],
   "saveLocations": {
     "pc": [
-      "<папка игры Steam>\\SlayTheSpire\\saves\\",
+      {
+        "en": "<Steam game folder>\\SlayTheSpire\\saves\\",
+        "ru": "<папка игры Steam>\\SlayTheSpire\\saves\\"
+      },
       "~/.local/share/Steam/steamapps/common/SlayTheSpire/saves/  (Linux)"
     ]
   },
-  "references": ["https://docs.rs/crate/libsts/latest", "https://github.com/rahmatnazali/spireslayer"],
-  "description": "Редактор текущего забега Slay the Spire: золото, здоровье, ключи 4-го акта и улучшения карт в колоде.",
-  "features": ["Золото", "Текущее и максимальное здоровье", "Изумрудный, рубиновый и сапфировый ключи", "Улучшения любой карты в колоде"]
+  "references": [
+    "https://docs.rs/crate/libsts/latest",
+    "https://github.com/rahmatnazali/spireslayer"
+  ],
+  "description": {
+    "en": "Slay the Spire current-run editor: gold, health, Act 4 keys and card upgrades in your deck.",
+    "ru": "Редактор текущего забега Slay the Spire: золото, здоровье, ключи 4-го акта и улучшения карт в колоде."
+  },
+  "features": [
+    {
+      "en": "Gold",
+      "ru": "Золото"
+    },
+    {
+      "en": "Current and max HP",
+      "ru": "Текущее и максимальное здоровье"
+    },
+    {
+      "en": "Emerald, Ruby and Sapphire keys",
+      "ru": "Изумрудный, рубиновый и сапфировый ключи"
+    },
+    {
+      "en": "Upgrades of any card in the deck",
+      "ru": "Улучшения любой карты в колоде"
+    }
+  ]
 }

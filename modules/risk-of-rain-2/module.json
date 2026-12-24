@@ -3,16 +3,42 @@
   "game": "Risk of Rain 2",
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["savemancer"],
+  "authors": [
+    "savemancer"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
-  "files": [{ "pattern": "*.xml", "description": "профиль игрока из папки UserProfiles (имя файла — GUID)" }],
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "*.xml",
+      "description": {
+        "en": "player profile from the UserProfiles folder (the file name is a GUID)",
+        "ru": "профиль игрока из папки UserProfiles (имя файла — GUID)"
+      }
+    }
+  ],
   "saveLocations": {
     "pc": [
-      "C:\\Program Files (x86)\\Steam\\userdata\\<ID Steam>\\632360\\remote\\UserProfiles\\",
-      "~/.local/share/Steam/userdata/<ID Steam>/632360/remote/UserProfiles/  (Linux, Steam Deck)"
+      {
+        "en": "C:\\Program Files (x86)\\Steam\\userdata\\<Steam ID>\\632360\\remote\\UserProfiles\\",
+        "ru": "C:\\Program Files (x86)\\Steam\\userdata\\<ID Steam>\\632360\\remote\\UserProfiles\\"
+      },
+      {
+        "en": "~/.local/share/Steam/userdata/<Steam ID>/632360/remote/UserProfiles/  (Linux, Steam Deck)",
+        "ru": "~/.local/share/Steam/userdata/<ID Steam>/632360/remote/UserProfiles/  (Linux, Steam Deck)"
+      }
     ]
   },
-  "description": "Редактор профиля Risk of Rain 2: лунные монеты.",
-  "features": ["Лунные монеты (Lunar Coins)"]
+  "description": {
+    "en": "Risk of Rain 2 profile editor: Lunar Coins.",
+    "ru": "Редактор профиля Risk of Rain 2: лунные монеты."
+  },
+  "features": [
+    {
+      "en": "Lunar Coins",
+      "ru": "Лунные монеты (Lunar Coins)"
+    }
+  ]
 }

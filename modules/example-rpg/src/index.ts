@@ -1,4 +1,4 @@
-import { BinaryReader, BinaryWriter, crc32, defineModule, SaveFormatError, type SaveFile } from '@savemancer/sdk';
+import { BinaryReader, BinaryWriter, crc32, defineModule, SaveFormatError, type SaveFile, t } from '@savemancer/sdk';
 
 const MAGIC = 'XRPG';
 const HEADER_SIZE = 0x10;
@@ -6,10 +6,10 @@ const MEMBER_SIZE = 32;
 const NAME_SIZE = 16;
 
 const CLASSES = [
-  { value: 0, label: 'Воин' },
-  { value: 1, label: 'Маг' },
-  { value: 2, label: 'Вор' },
-  { value: 3, label: 'Жрец' },
+  { value: 0, label: t('Warrior', 'Воин') },
+  { value: 1, label: t('Mage', 'Маг') },
+  { value: 2, label: t('Thief', 'Вор') },
+  { value: 3, label: t('Priest', 'Жрец') },
 ];
 
 export interface Member {
@@ -29,7 +29,7 @@ export interface ExampleSave {
 
 function single(files: SaveFile[]): SaveFile {
   const file = files[0];
-  if (files.length !== 1 || !file) throw new SaveFormatError('ожидается ровно один файл .xsav');
+  if (files.length !== 1 || !file) throw new SaveFormatError(t('expected exactly one .xsav file', 'ожидается ровно один файл .xsav'));
   return file;
 }
 
@@ -44,12 +44,12 @@ export default defineModule<ExampleSave>({
     const r = new BinaryReader(data);
     r.magic(MAGIC);
     const version = r.u16();
-    if (version !== 1) throw new SaveFormatError(`неподдерживаемая версия формата: ${version}`);
+    if (version !== 1) throw new SaveFormatError(t(`unsupported format version: ${version}`, `неподдерживаемая версия формата: ${version}`));
     const count = r.u16();
-    if (data.byteLength !== HEADER_SIZE + count * MEMBER_SIZE + 4) throw new SaveFormatError('размер файла не совпадает с заголовком');
+    if (data.byteLength !== HEADER_SIZE + count * MEMBER_SIZE + 4) throw new SaveFormatError(t('file size does not match the header', 'размер файла не совпадает с заголовком'));
 
     const stored = new DataView(data.buffer, data.byteOffset + data.byteLength - 4, 4).getUint32(0, true);
-    if (crc32(data.subarray(0, data.byteLength - 4)) !== stored) throw new SaveFormatError('неверная контрольная сумма — файл повреждён?');
+    if (crc32(data.subarray(0, data.byteLength - 4)) !== stored) throw new SaveFormatError(t('checksum mismatch — is the file damaged?', 'неверная контрольная сумма — файл повреждён?'));
 
     const gold = r.u32();
     const playtimeSeconds = r.u32();
@@ -66,25 +66,25 @@ export default defineModule<ExampleSave>({
       tabs: [
         {
           id: 'general',
-          label: 'Общее',
+          label: t('General', 'Общее'),
           fields: [
-            { kind: 'number', path: 'gold', label: 'Золото', min: 0, max: 9_999_999 },
-            { kind: 'number', path: 'playtimeSeconds', label: 'Время игры (сек)', min: 0, max: 0xffffffff },
+            { kind: 'number', path: 'gold', label: t('Gold', 'Золото'), min: 0, max: 9_999_999 },
+            { kind: 'number', path: 'playtimeSeconds', label: t('Play time (sec)', 'Время игры (сек)'), min: 0, max: 0xffffffff },
           ],
         },
         {
           id: 'party',
-          label: `Партия (${save.party.length})`,
+          label: t(`Party (${save.party.length})`, `Партия (${save.party.length})`),
           fields: [
             {
               kind: 'list',
               path: 'party',
-              label: 'Персонажи',
+              label: t('Characters', 'Персонажи'),
               itemLabel: '{name} — Lv {level}',
               fields: [
-                { kind: 'text', path: 'name', label: 'Имя', maxLength: NAME_SIZE },
-                { kind: 'number', path: 'level', label: 'Уровень', min: 1, max: 99 },
-                { kind: 'select', path: 'classId', label: 'Класс', options: CLASSES },
+                { kind: 'text', path: 'name', label: t('Name', 'Имя'), maxLength: NAME_SIZE },
+                { kind: 'number', path: 'level', label: t('Level', 'Уровень'), min: 1, max: 99 },
+                { kind: 'select', path: 'classId', label: t('Class', 'Класс'), options: CLASSES },
                 { kind: 'number', path: 'hp', label: 'HP', min: 0, max: 9999 },
                 { kind: 'number', path: 'maxHp', label: 'Max HP', min: 1, max: 9999 },
                 { kind: 'number', path: 'mp', label: 'MP', min: 0, max: 999 },
@@ -98,7 +98,7 @@ export default defineModule<ExampleSave>({
 
   validate(save) {
     return save.party.flatMap((m, i) =>
-      m.hp > m.maxHp ? [{ path: `party.${i}.hp`, message: 'HP больше максимального', severity: 'warning' as const }] : [],
+      m.hp > m.maxHp ? [{ path: `party.${i}.hp`, message: t('HP is above the maximum', 'HP больше максимального'), severity: 'warning' as const }] : [],
     );
   },
 

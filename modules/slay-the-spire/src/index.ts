@@ -1,17 +1,17 @@
-import { base64Decode, base64Encode, defineModule, JsonText, SaveFormatError, type Field, type SaveFile } from '@savemancer/sdk';
+import { base64Decode, base64Encode, defineModule, JsonText, SaveFormatError, type Field, type SaveFile, t } from '@savemancer/sdk';
 
 // *.autosave: base64(JSON XOR "key"). Старые версии и моды иногда пишут JSON как есть — поддерживаем оба варианта.
 const XOR_KEY = new TextEncoder().encode('key');
 
 const NUMBERS = [
-  { key: 'gold', label: 'Золото', max: 99_999 },
-  { key: 'current_health', label: 'Здоровье', max: 999 },
-  { key: 'max_health', label: 'Макс. здоровье', max: 999 },
+  { key: 'gold', label: t('Gold', 'Золото'), max: 99_999 },
+  { key: 'current_health', label: t('Health', 'Здоровье'), max: 999 },
+  { key: 'max_health', label: t('Max HP', 'Макс. здоровье'), max: 999 },
 ];
 const KEYS = [
-  { key: 'has_emerald_key', label: 'Изумрудный ключ' },
-  { key: 'has_ruby_key', label: 'Рубиновый ключ' },
-  { key: 'has_sapphire_key', label: 'Сапфировый ключ' },
+  { key: 'has_emerald_key', label: t('Emerald Key', 'Изумрудный ключ') },
+  { key: 'has_ruby_key', label: t('Ruby Key', 'Рубиновый ключ') },
+  { key: 'has_sapphire_key', label: t('Sapphire Key', 'Сапфировый ключ') },
 ];
 
 export interface SpireCard {
@@ -32,7 +32,7 @@ interface Decoded {
 
 function single(files: SaveFile[]): SaveFile {
   const file = files[0];
-  if (files.length !== 1 || !file) throw new SaveFormatError('ожидается один файл *.autosave');
+  if (files.length !== 1 || !file) throw new SaveFormatError(t('expected a single *.autosave file', 'ожидается один файл *.autosave'));
   return file;
 }
 
@@ -49,17 +49,17 @@ function decode(data: Uint8Array): Decoded {
     try {
       json = new TextDecoder('utf-8', { fatal: true }).decode(xor(base64Decode(text)));
     } catch {
-      throw new SaveFormatError('не похоже на сохранение Slay the Spire');
+      throw new SaveFormatError(t('this does not look like a Slay the Spire save', 'не похоже на сохранение Slay the Spire'));
     }
   }
   let doc: JsonText;
   try {
     doc = new JsonText(json);
   } catch {
-    throw new SaveFormatError('не похоже на сохранение Slay the Spire');
+    throw new SaveFormatError(t('this does not look like a Slay the Spire save', 'не похоже на сохранение Slay the Spire'));
   }
   if (typeof doc.get(['gold']) !== 'number' || !Array.isArray(doc.get(['cards']))) {
-    throw new SaveFormatError('в файле нет данных забега (gold, cards)');
+    throw new SaveFormatError(t('the file has no run data (gold, cards)', 'в файле нет данных забега (gold, cards)'));
   }
   return { doc, encoded };
 }
@@ -116,17 +116,17 @@ export default defineModule<SpireSave>({
     ];
     return {
       tabs: [
-        { id: 'run', label: 'Забег', fields: general },
+        { id: 'run', label: t('Run', 'Забег'), fields: general },
         {
           id: 'deck',
-          label: `Колода (${save.cards.length})`,
+          label: t(`Deck (${save.cards.length})`, `Колода (${save.cards.length})`),
           fields: [
             {
               kind: 'list',
               path: 'cards',
-              label: 'Карты',
+              label: t('Cards', 'Карты'),
               itemLabel: '{id} +{upgrades}',
-              fields: [{ kind: 'number', path: 'upgrades', label: 'Улучшения', min: 0, max: 99, hint: 'Обычные карты улучшаются один раз; Searing Blow — сколько угодно' }],
+              fields: [{ kind: 'number', path: 'upgrades', label: t('Upgrades', 'Улучшения'), min: 0, max: 99, hint: t('Regular cards upgrade once; Searing Blow — any number of times', 'Обычные карты улучшаются один раз; Searing Blow — сколько угодно') }],
             },
           ],
         },
@@ -137,7 +137,7 @@ export default defineModule<SpireSave>({
   validate(save) {
     const hp = save.numbers.current_health;
     const max = save.numbers.max_health;
-    return hp !== undefined && max !== undefined && hp > max ? [{ path: 'numbers.current_health', message: 'Здоровье больше максимума', severity: 'warning' as const }] : [];
+    return hp !== undefined && max !== undefined && hp > max ? [{ path: 'numbers.current_health', message: t('HP is above the maximum', 'Здоровье больше максимума'), severity: 'warning' as const }] : [];
   },
 
   serialize,

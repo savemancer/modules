@@ -1,40 +1,40 @@
 # Clair Obscur: Expedition 33
 
-Steam-версия (Unreal Engine 5.4.4). Проверено на 22 сейвах акта I.
+Steam version (Unreal Engine 5.4.4). Tested on 22 act I saves.
 
-## Где лежат сейвы
+## Where the saves are
 
-`%LOCALAPPDATA%\Sandfall\Saved\SaveGames\<ID Steam>\EXPEDITION_0.sav` — основной слот,
-`Backup\` — автоматические резервные копии игры. `SavesContainer.sav` — только оглавление для меню загрузки
-(время, карта, отряд); его менять не нужно.
+`%LOCALAPPDATA%\Sandfall\Saved\SaveGames\<Steam ID>\EXPEDITION_0.sav` is the main slot,
+`Backup\` holds the game's own backups. `SavesContainer.sav` is only the index for the load menu
+(time, map, party); there is no need to change it.
 
-## Формат
+## Format
 
-GVAS (UE 5.4, версия файла UE5 1012) с «полными именами типов» в тегах свойств — разбирается общим
-парсером `parseGvas` из SDK; parse → serialize даёт байт-в-байт исходный файл на всех проверенных сейвах.
+GVAS (UE 5.4, UE5 file version 1012) with "complete type names" in property tags — parsed by the shared
+`parseGvas` from the SDK; parse → serialize gives back the original file byte for byte on every tested save.
 
-| Свойство | Тип | Что это |
+| Property | Type | What it is |
 |---|---|---|
-| `Gold` | Int | золото |
-| `CharactersCollection` | Map<Name, S_jRPG_CharacterSaveState> | персонажи: `CurrentLevel`, `CurrentExperience` (прогресс внутри уровня), `AssignedAttributePoints` |
-| `InventoryItems` | Map<Name, Int> | все предметы: материалы, расходники, оружие, пиктосы, косметика |
-| `TimePlayed` | Double | время игры, секунды |
+| `Gold` | Int | gold |
+| `CharactersCollection` | Map<Name, S_jRPG_CharacterSaveState> | characters: `CurrentLevel`, `CurrentExperience` (progress within the level), `AssignedAttributePoints` |
+| `InventoryItems` | Map<Name, Int> | every item: materials, consumables, weapons, Pictos, cosmetics |
+| `TimePlayed` | Double | play time, seconds |
 
-Внутреннее имя Гюстава — `Frey`.
+Gustave's internal name is `Frey`.
 
-### Наблюдения по сейвам
+### Observations from saves
 
-- Очки атрибутов: на каждом уровне +3 (сумма распределённых = 3 × уровень у всех персонажей, когда очки потрачены).
-  Свободные очки игра вычисляет сама — отдельного поля нет.
-- `ECharacterAttribute`: используются значения 0, 1, 3, 4, 5. Соответствие атрибутам (Vitality, Might, Agility,
-  Defense, Luck) — **предположение, требует проверки в игре**.
-- Опыт хранится как прогресс внутри уровня и обнуляется при повышении.
+- Attribute points: +3 per level (the assigned total = 3 × level for every character once points are spent).
+  The game computes free points itself — there is no separate field.
+- `ECharacterAttribute`: values 0, 1, 3, 4, 5 are used. The mapping to attributes (Vitality, Might, Agility,
+  Defense, Luck) is **an assumption that needs in-game verification**.
+- Experience is stored as progress within the level and resets on level-up.
 
-## Что можно редактировать
+## What can be edited
 
-- золото;
-- уровень и опыт персонажей (при смене уровня опыт начинается с нуля, новые очки атрибутов распределяются в игре);
-- распределённые очки атрибутов;
-- количество накапливаемых ресурсов. Добавлять можно только ресурсы, чьи ID встречались в реальных сейвах.
+- gold;
+- character level and experience (on a level change experience starts from zero; spend the new attribute points in game);
+- assigned attribute points;
+- counts of stackable resources. Only resources whose IDs appeared in real saves can be added.
 
-Оружие, пиктосы, косметика и квестовые предметы не редактируются (но сохраняются как есть).
+Weapons, Pictos, cosmetics and quest items are not editable (but are kept as is).

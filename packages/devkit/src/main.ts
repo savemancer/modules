@@ -1,7 +1,7 @@
-import type { SaveFile } from '@savemancer/sdk';
+import { LOCALES, type EditorSchema, type Locale, type SaveFile } from '@savemancer/sdk';
 import type { RequestBody, Response } from './protocol';
 import { listManifests } from './registry';
-import { renderEditor } from './render';
+import { renderEditor, setLocale, tr } from './render';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const select = $<HTMLSelectElement>('module');
@@ -10,6 +10,8 @@ const drop = $('drop');
 const fileInput = $<HTMLInputElement>('file');
 const status = $('status');
 const editor = $('editor');
+const localeSelect = $<HTMLSelectElement>('locale');
+let opened: { schema: EditorSchema; data: unknown } | undefined;
 
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
 let nextId = 0;
@@ -33,45 +35,67 @@ function setStatus(text: string, kind: 'ok' | 'error' | '' = '') {
 }
 
 const manifests = listManifests();
-for (const m of manifests) select.append(new Option(`${m.game} — v${m.version} (${m.status})`, m.id));
+function fillModules() {
+  const current = select.value;
+  select.replaceChildren(...manifests.map((m) => new Option(`${tr(m.game)} — v${m.version} (${m.status})`, m.id)));
+  if (current) select.value = current;
+}
+fillModules();
 
-function showInfo() {
+// Переключатель языка: авторы модулей проверяют оба перевода
+for (const l of LOCALES) localeSelect.append(new Option(l.toUpperCase(), l));
+localeSelect.onchange = () => {
+  setLocale(localeSelect.value as Locale);
+  fillModules();
+  showInfo(false);
+  if (opened) renderOpened();
+};
+
+function showInfo(reset = true) {
   const m = manifests.find((x) => x.id === select.value);
   if (!m) return;
-  const locations = Object.entries(m.saveLocations ?? {}).flatMap(([platform, paths]) => paths.map((p) => `${platform}: ${p}`));
+  const locations = Object.entries(m.saveLocations ?? {}).flatMap(([platform, paths]) => paths.map((p) => `${platform}: ${tr(p)}`));
   info.innerHTML = '';
-  const files = m.files.map((f) => `${f.pattern}${f.description ? ` — ${f.description}` : ''}`).join(', ');
-  info.append(Object.assign(document.createElement('p'), { textContent: `Файлы: ${files}` }));
+  const files = m.files.map((f) => `${f.pattern}${f.description ? ` — ${tr(f.description)}` : ''}`).join(', ');
+  info.append(Object.assign(document.createElement('p'), { textContent: `Files: ${files}` }));
   for (const loc of locations) info.append(Object.assign(document.createElement('code'), { textContent: loc }));
   fileInput.accept = m.files.map((f) => f.pattern.replace(/^\*/, '')).join(',');
+  if (!reset) return;
   editor.replaceChildren();
+  opened = undefined;
   setStatus('');
 }
-select.onchange = showInfo;
+select.onchange = () => showInfo();
 showInfo();
+
+function renderOpened() {
+  if (!opened) return;
+  const { schema, data } = opened;
+  renderEditor(editor, schema, data);
+  const save = Object.assign(document.createElement('button'), { textContent: 'Save and download', className: 'primary' });
+  save.onclick = () => download(data);
+  editor.append(save);
+}
 
 async function open(list: FileList | null) {
   if (!list?.length) return;
   const files: SaveFile[] = await Promise.all([...list].map(async (f) => ({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) })));
   const res = await call({ type: 'open', moduleId: select.value, files });
-  if (!res.ok) return setStatus(res.error, 'error');
+  if (!res.ok) return setStatus(tr(res.error), 'error');
   if (res.type !== 'opened') return;
 
-  const data = res.data;
-  renderEditor(editor, res.schema, data);
-  const save = Object.assign(document.createElement('button'), { textContent: 'Сохранить и скачать', className: 'primary' });
-  save.onclick = () => download(data);
-  editor.append(save);
-  setStatus(`Открыто: ${files.map((f) => f.name).join(', ')}`, 'ok');
+  opened = { schema: res.schema, data: res.data };
+  renderOpened();
+  setStatus(`Opened: ${files.map((f) => f.name).join(', ')}`, 'ok');
 }
 
 async function download(data: unknown) {
   editor.querySelectorAll('.issue').forEach((n) => n.classList.remove('issue'));
   const res = await call({ type: 'save', data });
-  if (!res.ok) return setStatus(res.error, 'error');
+  if (!res.ok) return setStatus(tr(res.error), 'error');
   if (res.type !== 'saved') return;
   for (const issue of res.issues) editor.querySelector(`[data-path="${issue.path}"]`)?.classList.add('issue');
-  const msgs = res.issues.map((i) => `${i.severity === 'error' ? '✖' : '⚠'} ${i.path}: ${i.message}`);
+  const msgs = res.issues.map((i) => `${i.severity === 'error' ? '✖' : '⚠'} ${i.path}: ${tr(i.message)}`);
   if (!res.files.length) return setStatus(msgs.join('\n'), 'error');
   for (const f of res.files) {
     const a = document.createElement('a');
@@ -80,7 +104,7 @@ async function download(data: unknown) {
     a.click();
     URL.revokeObjectURL(a.href);
   }
-  setStatus([`Сохранено, изменено байт: ${res.changedBytes}`, ...msgs].join('\n'), 'ok');
+  setStatus([`Saved, bytes changed: ${res.changedBytes}`, ...msgs].join('\n'), 'ok');
 }
 
 fileInput.onchange = () => open(fileInput.files);

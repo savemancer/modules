@@ -3,10 +3,22 @@
   "game": "Hollow Knight",
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["savemancer"],
+  "authors": [
+    "savemancer"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
-  "files": [{ "pattern": "user*.dat", "description": "user1.dat … user4.dat — слоты профилей" }],
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "user*.dat",
+      "description": {
+        "en": "user1.dat … user4.dat — profile slots",
+        "ru": "user1.dat … user4.dat — слоты профилей"
+      }
+    }
+  ],
   "saveLocations": {
     "pc": [
       "%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight\\",
@@ -14,12 +26,29 @@
       "~/Library/Application Support/unity.Team Cherry.Hollow Knight/  (macOS)"
     ]
   },
-  "references": ["https://github.com/bloodorca/hollow"],
-  "description": "Редактор сохранений Hollow Knight (ПК): гео, маски и сосуды души, гвоздь, амулеты и ячейки, ключи и предметы.",
+  "references": [
+    "https://github.com/bloodorca/hollow"
+  ],
+  "description": {
+    "en": "Hollow Knight save editor (PC): Geo, masks and soul vessels, nail, charms and notches, keys and items.",
+    "ru": "Редактор сохранений Hollow Knight (ПК): гео, маски и сосуды души, гвоздь, амулеты и ячейки, ключи и предметы."
+  },
   "features": [
-    "Гео, бледная руда, простые ключи, тухлые яйца, эссенция",
-    "Маски здоровья, осколки масок и сосуды души",
-    "Улучшения гвоздя — урон пересчитывается",
-    "Ячейки амулетов и все 40 амулетов"
+    {
+      "en": "Geo, Pale Ore, Simple Keys, Rancid Eggs, Essence",
+      "ru": "Гео, бледная руда, простые ключи, тухлые яйца, эссенция"
+    },
+    {
+      "en": "Masks, mask shards and soul vessels",
+      "ru": "Маски здоровья, осколки масок и сосуды души"
+    },
+    {
+      "en": "Nail upgrades — damage is recalculated",
+      "ru": "Улучшения гвоздя — урон пересчитывается"
+    },
+    {
+      "en": "Charm notches and all 40 charms",
+      "ru": "Ячейки амулетов и все 40 амулетов"
+    }
   ]
 }

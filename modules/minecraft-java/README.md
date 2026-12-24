@@ -1,16 +1,16 @@
 # Minecraft: Java Edition
 
-`level.dat` мира (настройки мира + игрок одиночной игры) или `playerdata/<UUID>.dat` (игрок на сервере/в LAN).
-**Закройте мир** перед заменой файла — игра перезаписывает `level.dat` при выходе.
+A world's `level.dat` (world settings + the singleplayer player) or `playerdata/<UUID>.dat` (a player on a server/LAN).
+**Close the world** before replacing the file — the game rewrites `level.dat` on exit.
 
-## Формат
+## Format
 
-[NBT](https://minecraft.wiki/w/NBT_format) (big-endian), обычно сжатый gzip. Модуль меняет только значения существующих
-тегов; сериализация NBT побайтная (строки хранятся сырыми байтами). Изменённый файл записывается gzip без сжатия
-(«stored»-блоки) — Minecraft читает его как обычный; размер файла увеличится. Без изменений возвращаются исходные байты.
+[NBT](https://minecraft.wiki/w/NBT_format) (big-endian), usually gzip-compressed. The module changes only the values of existing
+tags; NBT serialization is byte-exact (strings are kept as raw bytes). The edited file is written as gzip without compression
+("stored" blocks) — Minecraft reads it like any other; the file gets larger. An unchanged save returns the original bytes.
 
-Показываются только теги, которые есть в файле (в разных версиях набор отличается).
+Only tags present in the file are shown (the set differs between versions).
 
-## Статус
+## Status
 
-**experimental** — тесты на синтетическом `level.dat` (собран и сжат Python). Нужна проверка на мирах 1.20/1.21.
+**experimental** — tests on a synthetic `level.dat` (built and compressed with Python). Needs checking on 1.20/1.21 worlds.

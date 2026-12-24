@@ -1,14 +1,14 @@
 # Risk of Rain 2
 
-Профиль `Steam/userdata/<ID>/632360/remote/UserProfiles/<GUID>.xml`. **Закройте игру**; профиль синхронизируется
-через Steam Cloud — при конфликте выберите локальные файлы, иначе облако вернёт старое значение.
+The profile `Steam/userdata/<ID>/632360/remote/UserProfiles/<GUID>.xml`. **Close the game**; the profile syncs
+through Steam Cloud — on a conflict choose the local files, otherwise the cloud restores the old value.
 
-## Формат
+## Format
 
-XML, корень `<UserProfile>`. Лунные монеты — `<coins>` (в старых гайдах встречается `<coin>`, поддерживаются оба).
-Меняется только текст этого тега; остальной профиль сохраняется побайтно.
+XML, root `<UserProfile>`. Lunar Coins are `<coins>` (older guides mention `<coin>`; both are supported).
+Only the text of that tag changes; the rest of the profile is kept byte for byte.
 
-## Статус
+## Status
 
-**experimental** — синтетический профиль. Сообщается, что значение иногда сбрасывается после загрузки — вероятно,
-из-за Steam Cloud; нужна проверка на настоящем профиле.
+**experimental** — synthetic profile. Some players report the value resetting after load — probably
+because of Steam Cloud; needs checking on a real profile.

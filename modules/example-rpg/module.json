@@ -1,6 +1,9 @@
 {
   "id": "example-rpg",
-  "game": "Example RPG (демо-формат)",
+  "game": {
+    "en": "Example RPG (demo format)",
+    "ru": "Example RPG (демо-формат)"
+  },
   "version": "1.0.0",
   "sdk": "^0.1.0",
   "authors": [
@@ -13,7 +16,10 @@
   "files": [
     {
       "pattern": "*.xsav",
-      "description": "Слот сохранения"
+      "description": {
+        "en": "Save slot",
+        "ru": "Слот сохранения"
+      }
     }
   ],
   "saveLocations": {
@@ -21,9 +27,18 @@
       "%USERPROFILE%\\Documents\\ExampleRPG\\save\\slot01.xsav"
     ]
   },
-  "description": "Учебный модуль на вымышленном формате — образец для авторов модулей.",
+  "description": {
+    "en": "A tutorial module for a made-up format — a template for module authors.",
+    "ru": "Учебный модуль на вымышленном формате — образец для авторов модулей."
+  },
   "features": [
-    "Золото и время игры",
-    "Имя, класс, уровень, HP и MP персонажей"
+    {
+      "en": "Gold and play time",
+      "ru": "Золото и время игры"
+    },
+    {
+      "en": "Character name, class, level, HP and MP",
+      "ru": "Имя, класс, уровень, HP и MP персонажей"
+    }
   ]
 }

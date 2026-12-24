@@ -1,4 +1,4 @@
-import { defineModule, SaveFormatError, type SaveFile } from '@savemancer/sdk';
+import { defineModule, SaveFormatError, type SaveFile, t } from '@savemancer/sdk';
 
 // file0 — текст по строке на значение (GameMaker ini-less save). Номера строк с 1:
 // 1 имя, 2 LV, 3 макс. HP, 10 EXP, 11 золото, 12 убийства. Остальные ~540 строк не трогаем.
@@ -15,7 +15,7 @@ export interface UndertaleSave {
 
 function single(files: SaveFile[]): SaveFile {
   const file = files[0];
-  if (files.length !== 1 || !file) throw new SaveFormatError('ожидается один файл file0');
+  if (files.length !== 1 || !file) throw new SaveFormatError(t('expected a single file0', 'ожидается один файл file0'));
   return file;
 }
 
@@ -25,7 +25,7 @@ function split(data: Uint8Array): string[] {
   const parts = text.split(/(\r\n|\n)/);
   const lines = parts.filter((_, i) => i % 2 === 0);
   const int = (n: number) => /^-?\d+$/.test(lines[n - 1]?.trim() ?? '');
-  if (lines.length < MIN_LINES || !int(LINE.lv) || !int(LINE.gold) || !int(LINE.exp)) throw new SaveFormatError('не похоже на file0 Undertale');
+  if (lines.length < MIN_LINES || !int(LINE.lv) || !int(LINE.gold) || !int(LINE.exp)) throw new SaveFormatError(t('this does not look like an Undertale file0', 'не похоже на file0 Undertale'));
   return parts;
 }
 
@@ -53,13 +53,13 @@ export default defineModule<UndertaleSave>({
       tabs: [
         {
           id: 'stats',
-          label: 'Персонаж',
+          label: t('Character', 'Персонаж'),
           fields: [
-            { kind: 'text', path: 'name', label: 'Имя', maxLength: 12 },
-            { kind: 'number', path: 'lv', label: 'LV (LOVE)', min: 1, max: 20, hint: 'Макс. HP станет 16 + 4 × LV (на LV 20 — 99)' },
+            { kind: 'text', path: 'name', label: t('Name', 'Имя'), maxLength: 12 },
+            { kind: 'number', path: 'lv', label: 'LV (LOVE)', min: 1, max: 20, hint: t('Max HP becomes 16 + 4 × LV (99 at LV 20)', 'Макс. HP станет 16 + 4 × LV (на LV 20 — 99)') },
             { kind: 'number', path: 'exp', label: 'EXP', min: 0, max: 99_999 },
-            { kind: 'number', path: 'gold', label: 'Золото', min: 0, max: 9999 },
-            { kind: 'number', path: 'kills', label: 'Убийства', min: 0, max: 9999, hint: 'Влияет на концовку и маршрут — меняйте осознанно' },
+            { kind: 'number', path: 'gold', label: t('Gold', 'Золото'), min: 0, max: 9999 },
+            { kind: 'number', path: 'kills', label: t('Kills', 'Убийства'), min: 0, max: 9999, hint: t('Affects the route and ending — change with care', 'Влияет на концовку и маршрут — меняйте осознанно') },
           ],
         },
       ],

@@ -1,18 +1,18 @@
 # Slay the Spire
 
-ПК-версия. Редактируется сохранение текущего забега `<ПЕРСОНАЖ>.autosave`.
+PC version. Edits the current-run save `<CHARACTER>.autosave`.
 
-**Выйдите в главное меню (Save & Quit), закройте игру**, замените файл и продолжите забег.
+**Go to the main menu (Save & Quit), close the game**, replace the file and continue the run.
 
-## Формат
+## Format
 
-`base64(JSON XOR "key")` — ключ `key` повторяется по байтам. Старые версии и моды могут хранить JSON без кодирования —
-модуль поддерживает оба варианта и записывает файл в том же виде, в каком получил.
-Правятся только значения полей, остальной JSON сохраняется побайтно; без изменений возвращаются исходные байты.
+`base64(JSON XOR "key")` — the key `key` repeats byte by byte. Old versions and mods may store plain JSON —
+the module supports both and writes the file back in the form it received.
+Only field values are edited; the rest of the JSON is kept byte for byte, and an unchanged save returns the original bytes.
 
-Формат описан по [libsts](https://docs.rs/crate/libsts/latest) и [spireslayer](https://github.com/rahmatnazali/spireslayer) (код не заимствован).
+The format is described after [libsts](https://docs.rs/crate/libsts/latest) and [spireslayer](https://github.com/rahmatnazali/spireslayer) (no code was copied).
 
-## Статус
+## Status
 
-**experimental**: тесты на синтетическом забеге, закодированном независимым энкодером. Нужна проверка на настоящих сейвах.
-Показываются только поля, которые есть в файле.
+**experimental**: tests on a synthetic run encoded by an independent encoder. Needs checking on real saves.
+Only fields present in the file are shown.

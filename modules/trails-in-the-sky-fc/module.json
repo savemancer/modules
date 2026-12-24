@@ -13,26 +13,56 @@
   "files": [
     {
       "pattern": "*.sav",
-      "description": "Auto0.sav … Auto9.sav — автосохранения"
+      "description": {
+        "en": "Auto0.sav … Auto9.sav — autosaves",
+        "ru": "Auto0.sav … Auto9.sav — автосохранения"
+      }
     },
     {
       "pattern": "SVDAT*.SAV",
-      "description": "ручные сохранения"
+      "description": {
+        "en": "manual saves",
+        "ru": "ручные сохранения"
+      }
     }
   ],
   "saveLocations": {
     "pc": [
-      "C:\\Program Files (x86)\\Steam\\userdata\\<ID Steam>\\251150\\remote\\FC\\",
-      "~/.local/share/Steam/userdata/<ID Steam>/251150/remote/FC/  (Linux, Steam Deck)"
+      {
+        "en": "C:\\Program Files (x86)\\Steam\\userdata\\<Steam ID>\\251150\\remote\\FC\\",
+        "ru": "C:\\Program Files (x86)\\Steam\\userdata\\<ID Steam>\\251150\\remote\\FC\\"
+      },
+      {
+        "en": "~/.local/share/Steam/userdata/<Steam ID>/251150/remote/FC/  (Linux, Steam Deck)",
+        "ru": "~/.local/share/Steam/userdata/<ID Steam>/251150/remote/FC/  (Linux, Steam Deck)"
+      }
     ]
   },
   "references": [],
-  "description": "Редактор сохранений Steam-версии Trails in the Sky FC: деньги, сепиты, уровни персонажей и инвентарь. Проверено в игре.",
+  "description": {
+    "en": "Save editor for the Steam version of Trails in the Sky FC: Mira, Sepith, character levels and inventory. Tested in game.",
+    "ru": "Редактор сохранений Steam-версии Trails in the Sky FC: деньги, сепиты, уровни персонажей и инвентарь. Проверено в игре."
+  },
   "features": [
-    "Мира и очки брейсера (BP)",
-    "Сепиты всех семи элементов",
-    "Уровень и EXP всех 8 персонажей — EXP встаёт на порог уровня",
-    "Текущие HP, EP и CP",
-    "Количество любого из 366 предметов: оружие, броня, кварц, еда, ингредиенты"
+    {
+      "en": "Mira and Bracer Points (BP)",
+      "ru": "Мира и очки брейсера (BP)"
+    },
+    {
+      "en": "Sepith of all seven elements",
+      "ru": "Сепиты всех семи элементов"
+    },
+    {
+      "en": "Level and EXP of all 8 characters — EXP snaps to the level threshold",
+      "ru": "Уровень и EXP всех 8 персонажей — EXP встаёт на порог уровня"
+    },
+    {
+      "en": "Current HP, EP and CP",
+      "ru": "Текущие HP, EP и CP"
+    },
+    {
+      "en": "Count of any of 366 items: weapons, armor, quartz, food, ingredients",
+      "ru": "Количество любого из 366 предметов: оружие, броня, кварц, еда, ингредиенты"
+    }
   ]
 }

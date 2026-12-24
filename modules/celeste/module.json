@@ -3,13 +3,47 @@
   "game": "Celeste",
   "version": "0.1.0",
   "sdk": "^0.1.0",
-  "authors": ["savemancer"],
+  "authors": [
+    "savemancer"
+  ],
   "status": "experimental",
-  "platforms": ["pc"],
-  "files": [{ "pattern": "*.celeste", "description": "0.celeste, 1.celeste, 2.celeste — слоты (не settings.celeste)" }],
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "*.celeste",
+      "description": {
+        "en": "0.celeste, 1.celeste, 2.celeste — save slots (not settings.celeste)",
+        "ru": "0.celeste, 1.celeste, 2.celeste — слоты (не settings.celeste)"
+      }
+    }
+  ],
   "saveLocations": {
-    "pc": ["<папка игры Steam>\\Saves\\0.celeste", "~/.local/share/Celeste/Saves/0.celeste  (Linux)"]
+    "pc": [
+      {
+        "en": "<Steam game folder>\\Saves\\0.celeste",
+        "ru": "<папка игры Steam>\\Saves\\0.celeste"
+      },
+      "~/.local/share/Celeste/Saves/0.celeste  (Linux)"
+    ]
   },
-  "description": "Редактор сохранений Celeste: открытые главы, режимы помощи, вариантов и читов, счётчики смертей и прыжков.",
-  "features": ["Открытые главы", "Режим читов (все главы), Assist Mode, Variant Mode", "Счётчики смертей, прыжков, рывков"]
+  "description": {
+    "en": "Celeste save editor: unlocked chapters, Assist, Variant and Cheat modes, death and jump counters.",
+    "ru": "Редактор сохранений Celeste: открытые главы, режимы помощи, вариантов и читов, счётчики смертей и прыжков."
+  },
+  "features": [
+    {
+      "en": "Unlocked chapters",
+      "ru": "Открытые главы"
+    },
+    {
+      "en": "Cheat Mode (all chapters), Assist Mode, Variant Mode",
+      "ru": "Режим читов (все главы), Assist Mode, Variant Mode"
+    },
+    {
+      "en": "Death, jump and dash counters",
+      "ru": "Счётчики смертей, прыжков, рывков"
+    }
+  ]
 }

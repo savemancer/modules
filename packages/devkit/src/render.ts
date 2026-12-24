@@ -1,4 +1,10 @@
-import { getPath, joinPath, setPath, type EditorSchema, type Field } from '@savemancer/sdk';
+import { getPath, joinPath, resolveText, setPath, type EditorSchema, type Field, type Locale, type Text } from '@savemancer/sdk';
+
+let locale: Locale = 'en';
+export function setLocale(next: Locale): void {
+  locale = next;
+}
+export const tr = (text: Text | undefined) => resolveText(text, locale);
 
 /** Минимальный рендерер схемы. На сайте свой, но поддерживает тот же набор полей. */
 export function renderEditor(root: HTMLElement, schema: EditorSchema, data: unknown): void {
@@ -79,8 +85,8 @@ function renderField(field: Field, data: unknown, base: string): HTMLElement {
     }
     case 'select': {
       const s = (input = document.createElement('select'));
-      for (const opt of field.options) s.append(new Option(opt.label, String(opt.value), false, opt.value === value));
-      if (!field.options.some((o) => o.value === value)) s.append(new Option(`Неизвестно (${String(value)})`, String(value), false, true));
+      for (const opt of field.options) s.append(new Option(tr(opt.label), String(opt.value), false, opt.value === value));
+      if (!field.options.some((o) => o.value === value)) s.append(new Option(`Unknown (${String(value)})`, String(value), false, true));
       s.onchange = () => setPath(data, path, typeof value === 'number' ? Number(s.value) : s.value);
       break;
     }
@@ -92,13 +98,13 @@ function renderField(field: Field, data: unknown, base: string): HTMLElement {
   return row;
 }
 
-function formatLabel(template: string, item: unknown): string {
-  return template.replace(/\{([\w.]+)\}/g, (_, key: string) => String(getPath(item, key) ?? ''));
+function formatLabel(template: Text, item: unknown): string {
+  return tr(template).replace(/\{([\w.]+)\}/g, (_, key: string) => String(getPath(item, key) ?? ''));
 }
 
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: string): HTMLElementTagNameMap[K] {
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text?: Text): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
+  if (text !== undefined) node.textContent = tr(text);
   return node;
 }

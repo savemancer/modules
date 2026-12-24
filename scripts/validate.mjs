@@ -24,6 +24,14 @@ const FORBIDDEN = [
 ];
 const IMPORT = /\bfrom\s+['"]([^'"]+)['"]|\bimport\s+['"]([^'"]+)['"]/g;
 
+const LOCALES = ['en', 'ru'];
+// Текст: строка или переводы { en, ru }; английский обязателен
+const isText = (v, max = Infinity) =>
+  (typeof v === 'string' && v.length > 0 && v.length <= max) ||
+  (v !== null && typeof v === 'object' && !Array.isArray(v) && typeof v.en === 'string' && v.en.length > 0 &&
+    Object.entries(v).every(([k, x]) => LOCALES.includes(k) && typeof x === 'string' && x.length <= max));
+const hasCyrillicOnly = (v) => typeof v === 'string' && /[А-Яа-яЁё]/.test(v);
+
 const errors = [];
 const fail = (folder, msg) => errors.push(`modules/${folder}: ${msg}`);
 
@@ -47,17 +55,24 @@ for (const { folder, dir, manifest: m } of modules) {
   }
   if (m.id !== folder) fail(folder, `id "${m.id}" must match folder name`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(m.id ?? '')) fail(folder, 'id must be kebab-case');
-  if (typeof m.game !== 'string' || !m.game) fail(folder, 'game is required');
+  if (!isText(m.game)) fail(folder, 'game is required (string or { en, ru })');
   if (!SEMVER.test(m.version ?? '')) fail(folder, 'version must be semver');
   if (typeof m.sdk !== 'string') fail(folder, 'sdk range is required');
   if (!Array.isArray(m.authors) || m.authors.length === 0) fail(folder, 'authors must be a non-empty array');
   if (!STATUSES.includes(m.status)) fail(folder, `status must be one of ${STATUSES.join(', ')}`);
   if (!Array.isArray(m.platforms) || m.platforms.some((p) => !PLATFORMS.includes(p))) fail(folder, `platforms must be from ${PLATFORMS.join(', ')}`);
   if (!Array.isArray(m.files) || m.files.length === 0) fail(folder, 'files must list at least one pattern');
-  if (m.description !== undefined && (typeof m.description !== 'string' || m.description.length > 300)) fail(folder, 'description must be a string up to 300 chars');
-  if (m.features !== undefined && (!Array.isArray(m.features) || m.features.some((f) => typeof f !== 'string' || f.length > 120))) {
-    fail(folder, 'features must be an array of strings up to 120 chars');
+  if (m.description !== undefined && !isText(m.description, 300)) fail(folder, 'description must be text up to 300 chars');
+  if (m.features !== undefined && (!Array.isArray(m.features) || m.features.some((f) => !isText(f, 120)))) {
+    fail(folder, 'features must be an array of texts up to 120 chars');
   }
+  for (const f of m.files ?? []) if (f.description !== undefined && !isText(f.description)) fail(folder, `files[${f.pattern}].description must be text`);
+  for (const paths of Object.values(m.saveLocations ?? {})) {
+    if (!Array.isArray(paths) || paths.some((x) => !isText(x))) fail(folder, 'saveLocations values must be arrays of texts');
+  }
+  // Сайт двуязычный: русский без английского увидят все англоязычные посетители
+  const texts = [m.game, m.description, ...(m.features ?? []), ...(m.files ?? []).map((f) => f.description), ...Object.values(m.saveLocations ?? {}).flat()];
+  if (texts.some(hasCyrillicOnly)) fail(folder, 'user-facing text in Russian only — use { "en": "...", "ru": "..." }');
 
   if (!existsSync(join(dir, 'README.md'))) fail(folder, 'README.md missing');
   if (!existsSync(join(dir, 'src', 'index.ts'))) {

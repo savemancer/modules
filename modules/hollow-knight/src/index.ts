@@ -9,8 +9,7 @@ import {
   pkcs7Unpad,
   SaveFormatError,
   type Field,
-  type SaveFile,
-} from '@savemancer/sdk';
+  type SaveFile, t, type Text } from '@savemancer/sdk';
 
 // user*.dat: заголовок .NET BinaryFormatter + строка base64(AES-256-ECB(JSON)) + 0x0B.
 // Ключ публично известен и зашит в игру; шифрование защищает от случайной порчи, а не от модов.
@@ -20,26 +19,26 @@ const KEY = new TextEncoder().encode('UKu52ePUBwetZ9wNX88o54dnfKRu0T1l');
 
 interface NumberSpec {
   key: string;
-  label: string;
+  label: Text;
   min: number;
   max: number;
-  hint?: string;
+  hint?: Text;
 }
 
 const GENERAL: NumberSpec[] = [
-  { key: 'geo', label: 'Гео', min: 0, max: 9_999_999 },
-  { key: 'ore', label: 'Бледная руда', min: 0, max: 6 },
-  { key: 'simpleKeys', label: 'Простые ключи', min: 0, max: 4 },
-  { key: 'rancidEggs', label: 'Тухлые яйца', min: 0, max: 80 },
-  { key: 'dreamOrbs', label: 'Эссенция', min: 0, max: 9999 },
+  { key: 'geo', label: t('Geo', 'Гео'), min: 0, max: 9_999_999 },
+  { key: 'ore', label: t('Pale Ore', 'Бледная руда'), min: 0, max: 6 },
+  { key: 'simpleKeys', label: t('Simple Keys', 'Простые ключи'), min: 0, max: 4 },
+  { key: 'rancidEggs', label: t('Rancid Eggs', 'Тухлые яйца'), min: 0, max: 80 },
+  { key: 'dreamOrbs', label: t('Essence', 'Эссенция'), min: 0, max: 9999 },
 ];
 const VITALS: NumberSpec[] = [
-  { key: 'maxHealthBase', label: 'Маски здоровья', min: 5, max: 9, hint: 'Текущие и максимальные маски обновятся вместе с базой' },
-  { key: 'heartPieces', label: 'Осколки масок (до следующей)', min: 0, max: 3 },
-  { key: 'maxMP', label: 'Запас души', min: 99, max: 99 + 33 * 3, hint: '99 + 33 за каждый полный сосуд' },
-  { key: 'vesselFragments', label: 'Фрагменты сосудов (до следующего)', min: 0, max: 2 },
-  { key: 'charmSlots', label: 'Ячейки амулетов', min: 3, max: 11 },
-  { key: 'nailSmithUpgrades', label: 'Улучшения гвоздя', min: 0, max: 4, hint: 'Урон гвоздя пересчитается: 5 + 4 за улучшение' },
+  { key: 'maxHealthBase', label: t('Masks', 'Маски здоровья'), min: 5, max: 9, hint: t('Current and max masks follow the base value', 'Текущие и максимальные маски обновятся вместе с базой') },
+  { key: 'heartPieces', label: t('Mask shards (towards the next)', 'Осколки масок (до следующей)'), min: 0, max: 3 },
+  { key: 'maxMP', label: t('Soul capacity', 'Запас души'), min: 99, max: 99 + 33 * 3, hint: t('99 + 33 per full vessel', '99 + 33 за каждый полный сосуд') },
+  { key: 'vesselFragments', label: t('Vessel fragments (towards the next)', 'Фрагменты сосудов (до следующего)'), min: 0, max: 2 },
+  { key: 'charmSlots', label: t('Charm notches', 'Ячейки амулетов'), min: 3, max: 11 },
+  { key: 'nailSmithUpgrades', label: t('Nail upgrades', 'Улучшения гвоздя'), min: 0, max: 4, hint: t('Nail damage is recalculated: 5 + 4 per upgrade', 'Урон гвоздя пересчитается: 5 + 4 за улучшение') },
 ];
 /** Номера амулетов в сейве (gotCharm_N) → название в игре */
 const CHARMS = [
@@ -58,13 +57,13 @@ export interface HollowSave {
 
 function single(files: SaveFile[]): SaveFile {
   const file = files[0];
-  if (files.length !== 1 || !file) throw new SaveFormatError('ожидается один файл user*.dat');
+  if (files.length !== 1 || !file) throw new SaveFormatError(t('expected a single user*.dat file', 'ожидается один файл user*.dat'));
   return file;
 }
 
 function decode(data: Uint8Array): JsonText {
   if (data.byteLength < BF_HEADER.length + 2 || BF_HEADER.some((b, i) => data[i] !== b) || data[data.byteLength - 1] !== BF_END) {
-    throw new SaveFormatError('не похоже на сохранение Hollow Knight (нет заголовка BinaryFormatter)');
+    throw new SaveFormatError(t('this does not look like a Hollow Knight save (no BinaryFormatter header)', 'не похоже на сохранение Hollow Knight (нет заголовка BinaryFormatter)'));
   }
   let at = BF_HEADER.length;
   let length = 0;
@@ -72,18 +71,18 @@ function decode(data: Uint8Array): JsonText {
     const b = data[at++]!;
     length |= (b & 0x7f) << shift;
     if (!(b & 0x80)) break;
-    if (shift > 28) throw new SaveFormatError('повреждённая длина строки');
+    if (shift > 28) throw new SaveFormatError(t('damaged string length', 'повреждённая длина строки'));
   }
-  if (at + length + 1 !== data.byteLength) throw new SaveFormatError('длина данных не совпадает с заголовком');
+  if (at + length + 1 !== data.byteLength) throw new SaveFormatError(t('data length does not match the header', 'длина данных не совпадает с заголовком'));
   const encrypted = base64Decode(new TextDecoder('latin1').decode(data.subarray(at, at + length)));
   let json: string;
   try {
     json = new TextDecoder('utf-8', { fatal: true }).decode(pkcs7Unpad(aesEcbDecrypt(KEY, encrypted)));
   } catch {
-    throw new SaveFormatError('не удалось расшифровать — это сохранение с Switch/консоли или повреждённый файл?');
+    throw new SaveFormatError(t('decryption failed — is this a Switch/console save or a damaged file?', 'не удалось расшифровать — это сохранение с Switch/консоли или повреждённый файл?'));
   }
   const doc = new JsonText(json);
-  if (typeof doc.get(['playerData']) !== 'object') throw new SaveFormatError('в сохранении нет playerData');
+  if (typeof doc.get(['playerData']) !== 'object') throw new SaveFormatError(t('the save has no playerData', 'в сохранении нет playerData'));
   return doc;
 }
 
@@ -161,11 +160,11 @@ export default defineModule<HollowSave>({
   schema(save) {
     return {
       tabs: [
-        { id: 'general', label: 'Ресурсы', fields: numberFields(GENERAL, save) },
-        { id: 'vitals', label: 'Здоровье, душа, гвоздь', fields: numberFields(VITALS, save) },
+        { id: 'general', label: t('Resources', 'Ресурсы'), fields: numberFields(GENERAL, save) },
+        { id: 'vitals', label: t('Health, soul, nail', 'Здоровье, душа, гвоздь'), fields: numberFields(VITALS, save) },
         {
           id: 'charms',
-          label: 'Амулеты',
+          label: t('Charms', 'Амулеты'),
           fields: CHARMS.flatMap((name, i): Field[] => (`c${i + 1}` in save.charms ? [{ kind: 'toggle', path: `charms.c${i + 1}`, label: name, hint: `gotCharm_${i + 1}` }] : [])),
         },
       ],

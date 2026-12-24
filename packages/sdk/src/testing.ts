@@ -1,5 +1,5 @@
 import { getPath, joinPath } from './path';
-import type { EditorSchema, Field, GameModule, SaveFile } from './types';
+import type { EditorSchema, Field, GameModule, SaveFile, Text } from './types';
 
 /**
  * Хелперы для тестов модулей. Каждый модуль обязан проходить roundTrip:
@@ -22,12 +22,30 @@ export function roundTrip<T>(module: GameModule<T>, files: SaveFile[]): void {
 export function checkSchema<T>(module: GameModule<T>, files: SaveFile[]): EditorSchema {
   const data = structuredClone(module.parse(files));
   const schema = structuredClone(module.schema(data));
-  for (const tab of schema.tabs) checkFields(tab.fields, data, '');
+  for (const tab of schema.tabs) {
+    checkText(tab.label, `tab ${tab.id}`);
+    checkFields(tab.fields, data, '');
+  }
   return schema;
+}
+
+/** Сайт двуязычный: русская строка без перевода — ошибка. Строки без кириллицы (названия, ID) допустимы. */
+function checkText(text: Text | undefined, where: string): void {
+  if (text === undefined) return;
+  if (typeof text === 'string') {
+    if (/[А-Яа-яЁё]/.test(text)) throw new Error(`untranslated text at ${where}: "${text}" — use t('English', 'Русский')`);
+    return;
+  }
+  if (!text.en) throw new Error(`text without English at ${where}`);
 }
 
 function checkFields(fields: Field[], data: unknown, base: string): void {
   for (const field of fields) {
+    const where = 'path' in field ? field.path : JSON.stringify(field.label);
+    checkText(field.label, where);
+    checkText(field.hint, where);
+    if (field.kind === 'select') field.options.forEach((o) => checkText(o.label, `${where} option ${o.value}`));
+    if (field.kind === 'list') checkText(field.itemLabel, where);
     if (field.kind === 'group') {
       checkFields(field.fields, data, base);
       continue;

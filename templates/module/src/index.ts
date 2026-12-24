@@ -1,4 +1,4 @@
-import { BinaryReader, BinaryWriter, defineModule, SaveFormatError } from '@savemancer/sdk';
+import { BinaryReader, BinaryWriter, defineModule, SaveFormatError, t } from '@savemancer/sdk';
 
 export interface Save {
   money: number;
@@ -14,14 +14,14 @@ export default defineModule<Save>({
 
   parse(files) {
     const file = files[0];
-    if (!file) throw new SaveFormatError('файл не передан');
+    if (!file) throw new SaveFormatError(t('no file given', 'файл не передан'));
     const r = new BinaryReader(file.data);
     return { money: r.seek(MONEY_OFFSET).u32() };
   },
 
   schema() {
     return {
-      tabs: [{ id: 'general', label: 'Общее', fields: [{ kind: 'number', path: 'money', label: 'Деньги', min: 0 }] }],
+      tabs: [{ id: 'general', label: t('General', 'Общее'), fields: [{ kind: 'number', path: 'money', label: t('Money', 'Деньги'), min: 0 }] }],
     };
   },
 
