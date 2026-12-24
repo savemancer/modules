@@ -4,6 +4,8 @@
 #   --target devkit  — редактор для разработчиков модулей (dev.savemancer.com)
 
 FROM node:24-alpine AS deps
+# python3 — эталон для тестов zlib/gzip (сверка с C-библиотекой zlib); в итоговые образы не попадает
+RUN apk add --no-cache python3
 WORKDIR /app
 # Сначала только манифесты — слой с зависимостями кэшируется между сборками
 COPY package.json package-lock.json ./
