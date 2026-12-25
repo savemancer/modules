@@ -16,7 +16,7 @@
 ```
 PR → CI (validate, typecheck, tests, build) → ревью мейнтейнера → merge в main
    → CI собирает dist/ → приватный деплой забирает артефакт
-   → бандлы на CDN по пути /modules/<id>/<version>.js (immutable), registry.json обновляется
+   → бандлы на CDN по пути /modules/<id>/<version>-<хэш содержимого>.js (immutable: любое изменение кода — новый адрес), registry.json обновляется
 ```
 
 Версии бандлов неизменяемы: старый URL продолжает работать, откат — это смена версии в registry.

@@ -16,12 +16,10 @@ const includeExamples = process.env.INCLUDE_EXAMPLES === '1';
 
 for (const { dir, manifest } of listModules()) {
   if (manifest.id.startsWith('example-') && !includeExamples) continue;
-  const file = `modules/${manifest.id}/${manifest.version}.js`;
-  const outfile = join(OUT, file);
   mkdirSync(join(OUT, 'modules', manifest.id), { recursive: true });
-  await build({
+  const result = await build({
     entryPoints: [join(dir, 'src', 'index.ts')],
-    outfile,
+    write: false,
     bundle: true,
     format: 'esm',
     platform: 'neutral',
@@ -29,7 +27,13 @@ for (const { dir, manifest } of listModules()) {
     minify: true,
     legalComments: 'none',
   });
-  const integrity = 'sha384-' + createHash('sha384').update(readFileSync(outfile)).digest('base64');
+  const code = result.outputFiles[0].contents;
+  // CDN кэширует бандлы навсегда (immutable), поэтому хэш содержимого — в имени файла:
+  // изменённый код всегда получает новый адрес, даже если версию модуля забыли поднять.
+  const contentHash = createHash('sha256').update(code).digest('hex').slice(0, 10);
+  const file = `modules/${manifest.id}/${manifest.version}-${contentHash}.js`;
+  writeFileSync(join(OUT, file), code);
+  const integrity = 'sha384-' + createHash('sha384').update(code).digest('base64');
   entries.push({ ...manifest, file, integrity });
 }
 

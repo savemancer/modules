@@ -1,7 +1,7 @@
 {
   "id": "trails-in-the-sky-fc",
   "game": "The Legend of Heroes: Trails in the Sky FC",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "sdk": "^0.1.0",
   "authors": [
     "savemancer"
