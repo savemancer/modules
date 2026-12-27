@@ -1,0 +1,71 @@
+{
+  "id": "zelda-tears-of-the-kingdom",
+  "game": "The Legend of Zelda: Tears of the Kingdom",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "authors": [
+    "savemancer"
+  ],
+  "status": "experimental",
+  "platforms": [
+    "switch"
+  ],
+  "files": [
+    {
+      "pattern": "progress.sav",
+      "description": {
+        "en": "one per slot folder, slot_00 … slot_05",
+        "ru": "по одному в папках слотов slot_00 … slot_05"
+      }
+    }
+  ],
+  "saveLocations": {
+    "switch": [
+      {
+        "en": "%APPDATA%\\yuzu\\nand\\user\\save\\0000000000000000\\<user ID>\\0100F2C0115B6000\\slot_<number>\\  (yuzu and its forks)",
+        "ru": "%APPDATA%\\yuzu\\nand\\user\\save\\0000000000000000\\<ID пользователя>\\0100F2C0115B6000\\slot_<номер>\\  (yuzu и его форки)"
+      },
+      {
+        "en": "~/.local/share/yuzu/nand/user/save/0000000000000000/<user ID>/0100F2C0115B6000/slot_<number>/  (Linux, yuzu and its forks)",
+        "ru": "~/.local/share/yuzu/nand/user/save/0000000000000000/<ID пользователя>/0100F2C0115B6000/slot_<номер>/  (Linux, yuzu и его форки)"
+      },
+      {
+        "en": "%APPDATA%\\Ryujinx\\bis\\user\\save\\<save number>\\0\\slot_<number>\\  (Ryujinx: right-click the game → Open User Save Directory)",
+        "ru": "%APPDATA%\\Ryujinx\\bis\\user\\save\\<номер сейва>\\0\\slot_<номер>\\  (Ryujinx: правый клик по игре → Open User Save Directory)"
+      },
+      {
+        "en": "~/.config/Ryujinx/bis/user/save/<save number>/0/slot_<number>/  (Linux, Ryujinx)",
+        "ru": "~/.config/Ryujinx/bis/user/save/<номер сейва>/0/slot_<номер>/  (Linux, Ryujinx)"
+      },
+      {
+        "en": "sdmc:/JKSV/The Legend of Zelda  Tears of the Kingdom/<backup>/slot_<number>/  (console with homebrew: export the save with JKSV, edit, restore)",
+        "ru": "sdmc:/JKSV/The Legend of Zelda  Tears of the Kingdom/<бэкап>/slot_<номер>/  (консоль с homebrew: выгрузите сейв через JKSV, отредактируйте, восстановите)"
+      }
+    ]
+  },
+  "references": [
+    "https://github.com/marcrobledo/savegame-editors/tree/master/zelda-totk"
+  ],
+  "description": {
+    "en": "Save editor for Tears of the Kingdom: Rupees, hearts, stamina, Zonai battery, inventory size and item counts.",
+    "ru": "Редактор сохранений Tears of the Kingdom: рупии, сердца, выносливость, батарея зонаи, размер инвентаря и количество предметов."
+  },
+  "features": [
+    {
+      "en": "Rupees, heart containers, stamina wheels and Zonai battery",
+      "ru": "Рупии, сердца, круги выносливости и батарея зонаи"
+    },
+    {
+      "en": "Weapon, bow and shield slots",
+      "ru": "Ячейки оружия, луков и щитов"
+    },
+    {
+      "en": "Counts of arrows, materials and Zonai devices you already have",
+      "ru": "Количество стрел, материалов и устройств зонаи, которые у вас уже есть"
+    },
+    {
+      "en": "Korok seeds, Zonaite, crystallized charges, Poes and Lights of Blessing",
+      "ru": "Семена короков, зонаит, зонарокристаллы, духи и частицы света"
+    }
+  ]
+}
