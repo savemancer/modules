@@ -1,0 +1,66 @@
+{
+  "id": "trails-in-the-sky-sc",
+  "game": "The Legend of Heroes: Trails in the Sky SC",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "authors": [
+    "savemancer"
+  ],
+  "status": "experimental",
+  "platforms": [
+    "pc"
+  ],
+  "files": [
+    {
+      "pattern": "*.sav",
+      "description": {
+        "en": "Auto0.sav … Auto9.sav — autosaves",
+        "ru": "Auto0.sav … Auto9.sav — автосохранения"
+      }
+    },
+    {
+      "pattern": "SVDAT*.SAV",
+      "description": {
+        "en": "manual saves",
+        "ru": "ручные сохранения"
+      }
+    }
+  ],
+  "saveLocations": {
+    "pc": [
+      {
+        "en": "C:\\Program Files (x86)\\Steam\\userdata\\<Steam ID>\\251150\\remote\\SC\\",
+        "ru": "C:\\Program Files (x86)\\Steam\\userdata\\<ID Steam>\\251150\\remote\\SC\\"
+      },
+      {
+        "en": "~/.local/share/Steam/userdata/<Steam ID>/251150/remote/SC/  (Linux, Steam Deck)",
+        "ru": "~/.local/share/Steam/userdata/<ID Steam>/251150/remote/SC/  (Linux, Steam Deck)"
+      }
+    ]
+  },
+  "references": [
+    "https://github.com/charlieuki/GameSaveEditor"
+  ],
+  "description": {
+    "en": "Save editor for the Steam version of Trails in the Sky SC: Mira, Sepith, character levels and inventory.",
+    "ru": "Редактор сохранений Steam-версии Trails in the Sky SC: деньги, сепиты, уровни персонажей и инвентарь."
+  },
+  "features": [
+    {
+      "en": "Mira and Sepith of all seven elements",
+      "ru": "Мира и сепиты всех семи элементов"
+    },
+    {
+      "en": "Level and EXP of all 16 characters — EXP snaps to the level threshold",
+      "ru": "Уровень и EXP всех 16 персонажей — EXP встаёт на порог уровня"
+    },
+    {
+      "en": "Current HP, EP and CP",
+      "ru": "Текущие HP, EP и CP"
+    },
+    {
+      "en": "Count of any of 660 items: weapons, armor, quartz, food, fish",
+      "ru": "Количество любого из 660 предметов: оружие, броня, кварц, еда, рыба"
+    }
+  ]
+}

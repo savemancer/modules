@@ -3,7 +3,7 @@
 ## Сейчас (декабрь 2026)
 
 - Сайт запущен: [savemancer.com](https://savemancer.com) — каталог, страницы игр, редактор в браузере, админка, SEO.
-- В каталоге **10 игр**: 1 beta, 9 experimental. Модули проверены тестами; в игре — Trails in the Sky FC и часть правок Clair Obscur.
+- В каталоге **11 игр**: 1 stable, 10 experimental. Модули проверены тестами; в игре — Trails in the Sky FC и часть правок Clair Obscur.
 - Главная задача — **настоящие сейвы** для experimental-модулей и перевод их в beta по отзывам «сработало / не сработало».
 
 ## Игры к запуску
@@ -12,7 +12,7 @@
 
 | # | Игра | Формат | Сложность | Проверка в игре | Статус |
 |---|------|--------|-----------|-----------------|--------|
-| 1 | Trails in the Sky FC | бинарный, без чексуммы | — | ✔ | **beta** |
+| 1 | Trails in the Sky FC | бинарный, без чексуммы | — | ✔ | **stable** |
 | 2 | Clair Obscur: Expedition 33 | Unreal Engine 5 GVAS, без сжатия | средняя | ✔ сейвы есть | **experimental** |
 | 3 | Stardew Valley | XML | низкая | по сейвам сообщества | **experimental** (синтетический сейв) |
 | 4 | Hollow Knight | JSON, AES с публичным ключом | низкая | по сейвам сообщества | **experimental** (синтетический сейв) |
@@ -20,6 +20,7 @@
 | 6 | Slay the Spire | JSON, base64 + XOR | низкая | по сейвам сообщества | **experimental** (синтетический сейв) |
 | 7 | Terraria (персонаж `.plr`) | бинарный, AES с публичным ключом | средняя | по сейвам сообщества | — |
 | 8 | Subnautica | JSON + protobuf | высокая | ✔ сейвы есть | — |
+| 9 | Trails in the Sky SC | бинарный, тот же движок ED6 | низкая | ✔ сейвы есть | **experimental** (настоящие сейвы, в игре не проверен) |
 
 Вторая волна (experimental, синтетические сейвы):
 
@@ -35,7 +36,7 @@
 
 Следующие кандидаты:
 
-- **Trails in the Sky SC / the 3rd** — тот же движок ED6, что у FC: раскладка похожа, данные игры из тех же архивов.
+- **Trails in the Sky the 3rd** — тот же движок ED6; нужны настоящие сейвы (смещения GameSaveEditor для EXP неверны).
 - **Другие игры на Unreal** — парсер GVAS уже в SDK: Palworld, Persona 3 Reload, Hogwarts Legacy
   (у части поверх GVAS есть сжатие или шифрование).
 - **RPG Maker MV** — нужен эталон LZString для проверки компрессора.
@@ -51,7 +52,7 @@ SDK уже умеет: GVAS (Unreal), AES-ECB/CBC, base64, zlib/gzip, NBT, то�
 ## v0.1 — фундамент ✔
 - [x] SDK: контракт, `BinaryReader/Writer`, CRC32, тестовые хелперы
 - [x] Devkit, генератор модулей, валидация, CI
-- [x] Первый реальный модуль: Trails in the Sky FC (PC) — beta, проверен в игре
+- [x] Первый реальный модуль: Trails in the Sky FC (PC) — stable, проверен в игре
 - [x] Основной сайт, API, CDN модулей, деплой в Docker
 - [x] Админка: отчёты об ошибках, отзывы, статистика
 - [x] SEO: пререндер страниц игр, sitemap, JSON-LD, Open Graph
