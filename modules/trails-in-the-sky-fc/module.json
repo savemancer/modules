@@ -64,5 +64,32 @@
       "en": "Count of any of 366 items: weapons, armor, quartz, food, ingredients",
       "ru": "Количество любого из 366 предметов: оружие, броня, кварц, еда, ингредиенты"
     }
-  ]
+  ],
+  "theme": {
+    "scheme": "dark",
+    "background": "#0f1a33",
+    "surface": "#1b2a4d",
+    "text": "#f3ead6",
+    "muted": "#c9bb98",
+    "accent": "#d8a548",
+    "accent2": "#f0d58c",
+    "font": "serif",
+    "radius": 4,
+    "panel": {
+      "surface": "#efe2c2",
+      "text": "#33240f",
+      "muted": "#6b5634",
+      "accent": "#1f3563"
+    },
+    "titleBar": "#1c2b4f",
+    "images": {
+      "background": "theme/background.webp",
+      "frame": "theme/frame.svg",
+      "frameSlice": 32,
+      "frameWidth": 20,
+      "texture": "theme/parchment.svg",
+      "emblem": "theme/emblem.svg"
+    },
+    "fontFile": "theme/Forum-Regular.ttf"
+  }
 }

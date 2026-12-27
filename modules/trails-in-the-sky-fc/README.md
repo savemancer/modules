@@ -64,3 +64,13 @@ and numeric tables only.
 - the count of any of 366 items (0 removes the item). The order of existing items is preserved.
 
 The party lineup is not editable.
+
+## Page theme
+
+The `theme/` folder styles the game page on the site. None of the art comes from the game:
+- `background.webp` is an illustration made for Savemancer with ChatGPT (gpt-image);
+- `frame.svg` is a gold frame;
+- `parchment.svg` is a parchment texture;
+- `emblem.svg` is a compass rose.
+
+`Forum-Regular.ttf` is by Denis Masharov and is licensed under the SIL Open Font License 1.1 (see `theme/OFL.txt`).

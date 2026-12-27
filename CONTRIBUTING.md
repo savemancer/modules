@@ -18,6 +18,29 @@ Also fill in the fields for the game page — they are what search engines index
 
 - `description` — one or two sentences on what the editor can do (up to 300 characters, ideally under 120);
 - `features` — a "what you can change" list, 3–6 short items: "Money and XP", "Character levels".
+- `theme` (optional) — styles the game page and the editor in the spirit of the game: a palette, a heading font and a corner radius. No custom CSS and no game art. `npm run validate` checks the format and text contrast.
+
+  ```json
+  "theme": { "scheme": "dark", "background": "#0c1322", "surface": "#16213a", "text": "#f3ead6", "muted": "#b8ab8c",
+             "accent": "#d8a548", "accent2": "#f0d58c", "font": "serif", "radius": 6 }
+  ```
+
+  Required fields: `scheme` (`dark`/`light`), `background`, `surface`, `text`, `muted` and `accent`, all `#rrggbb`. Optional fields:
+  - `accent2`: the second gradient color;
+  - `onAccent`: button text color, picked automatically by default;
+  - `font`: `sans`, `serif` or `mono`;
+  - `radius`: 0–24.
+
+  A theme can go further, with images and a font from the module's `theme/` folder:
+  - `panel`: a separate palette for cards and editor groups (`surface`, `text`, `muted`, `accent`), for example light parchment on a dark page;
+  - `titleBar`: the color of the card title bars;
+  - `images.background`: the page background;
+  - `images.frame`: a 9-slice frame for panels, with `frameSlice` and `frameWidth`;
+  - `images.texture`: a tiled texture for panels;
+  - `images.emblem`: a decoration in the upload area;
+  - `fontFile`: the heading font. It must be OFL-licensed, with `OFL.txt` next to it.
+
+  Supported formats are svg, png, webp, jpg and avif. The background can be up to 1 MB, a font up to 512 KB, any other file up to 256 KB. SVG files must not contain scripts, event handlers or external links. Use only your own art or freely licensed art: no screenshots, logos or art from the game. A full example is [modules/trails-in-the-sky-fc](modules/trails-in-the-sky-fc/module.json).
 
 `modules/<id>/src/index.ts` exports four functions:
 
