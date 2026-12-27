@@ -47,3 +47,11 @@ That project also reads EXP for SC at +0x0C. That offset actually holds max EP a
 - the count of any of 660 items (0 removes the item). The order of existing items is preserved.
 
 Not editable yet: BP (its offset is not confirmed) and the party lineup.
+
+## Page theme
+
+The `theme/` folder styles the game page on the site. None of the art comes from the game:
+- `background.webp` is an illustration made for Savemancer with ChatGPT (gpt-image);
+- `frame.svg` (a recoloured copy of the FC frame) and `emblem.svg` were drawn for Savemancer.
+
+`Forum-Regular.ttf` is by Denis Masharov and is licensed under the SIL Open Font License 1.1 (see `theme/OFL.txt`).
