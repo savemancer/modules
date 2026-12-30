@@ -1,7 +1,7 @@
 # The Legend of Heroes: Trails in the Sky SC
 
 Steam version (`ed6_win2.exe`, appid 251290). Tested on saves of 177,184 bytes.
-Status: **experimental**. The layout is checked against real saves, but edits have not been tried in game yet.
+Status: **stable**. Checked against real saves and in game.
 
 ## Where the saves are
 

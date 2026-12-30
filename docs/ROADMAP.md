@@ -3,7 +3,7 @@
 ## Сейчас (декабрь 2026)
 
 - Сайт запущен: [savemancer.com](https://savemancer.com) — каталог, страницы игр, редактор в браузере, админка, SEO.
-- В каталоге **12 игр**: 1 stable, 11 experimental. Модули проверены тестами; в игре — Trails in the Sky FC и часть правок Clair Obscur.
+- В каталоге **12 игр**: 2 stable, 10 experimental. Модули проверены тестами; в игре — Trails in the Sky FC и SC, часть правок Clair Obscur.
 - Главная задача — **настоящие сейвы** для experimental-модулей и перевод их в beta по отзывам «сработало / не сработало».
 
 ## Игры к запуску
@@ -20,7 +20,7 @@
 | 6 | Slay the Spire | JSON, base64 + XOR | низкая | по сейвам сообщества | **experimental** (синтетический сейв) |
 | 7 | Terraria (персонаж `.plr`) | бинарный, AES с публичным ключом | средняя | по сейвам сообщества | — |
 | 8 | Subnautica | JSON + protobuf | высокая | ✔ сейвы есть | — |
-| 9 | Trails in the Sky SC | бинарный, тот же движок ED6 | низкая | ✔ сейвы есть | **experimental** (настоящие сейвы, в игре не проверен) |
+| 9 | Trails in the Sky SC | бинарный, тот же движок ED6 | низкая | ✔ сейвы есть | **stable** |
 | 10 | Zelda: Tears of the Kingdom (Switch) | бинарный, таблица murmur3-хэшей, без чексуммы | низкая | пример сейва из редактора Marc Robledo | **experimental** (в игре не проверен) |
 
 Вторая волна (experimental, синтетические сейвы):
